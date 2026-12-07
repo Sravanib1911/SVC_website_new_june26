@@ -1,12 +1,12 @@
 /**
  * SVC Tech AI — Contact form → Google Sheets (multi-tab)
  *
- * One spreadsheet, four tabs: Contact | Products | Services | Education
+ * One spreadsheet, four tabs: Contact | Apps | Services | Education
  * Submissions are routed by the "source" field from the website.
  *
  * Setup:
  * 1. Create a Google Sheet in Google Drive.
- * 2. (Optional) Rename tabs to Contact, Products, Services, Education — or let this script create them.
+ * 2. (Optional) Rename tabs to Contact, Apps, Services, Education — or let this script create them.
  * 3. Extensions → Apps Script → paste this file → Save.
  * 4. Deploy → New deployment → Web app
  *    - Execute as: Me
@@ -15,7 +15,7 @@
  */
 
 var SHEET_MAP = {
-  products: 'Products',
+  apps: 'Apps',
   services: 'Services',
   education: 'Education',
   contact: 'Contact',

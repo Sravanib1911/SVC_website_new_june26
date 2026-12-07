@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AIML Hackathon Registration — SVC Tech AI Solutions Private Limited</title>
+  <meta name="description" content="Join SVC's 48-hour AIML Hackathon! Showcase your skills, build innovative solutions, collaborate with talented people and stand a chance to win exciting prizes." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { display: ['Sora','Montserrat','system-ui','sans-serif'], sans: ['Inter','system-ui','sans-serif'] },
+        colors: { ink:'#0A1430', navy:'#0B3291', royal:'#1D4EA2', ocean:'#4196A2', mint:'#43E3C2', sky:'#71D6FC', mist:'#D4C2F2', cloud:'#F5F7FB' },
+        boxShadow: {
+          'soft':'0 1px 2px rgba(11,50,145,.06), 0 8px 24px rgba(11,50,145,.08)',
+          'lift':'0 4px 12px rgba(11,50,145,.08), 0 24px 48px -12px rgba(29,78,162,.18)',
+        },
+        letterSpacing: { tightest: '-0.035em' }
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/hackathon.js" defer></script>
+
+  <style>
+    /* Hero orbs */
+    .orb { position:absolute; border-radius:9999px; filter:blur(70px); pointer-events:none; will-change:transform; }
+    .orb-a { width:520px; height:520px; top:-160px; left:-120px;
+      background: radial-gradient(circle, rgba(113,214,252,.48), rgba(113,214,252,0) 70%);
+      animation: orbA 24s ease-in-out infinite alternate; }
+    .orb-b { width:460px; height:460px; top:60px; right:-160px;
+      background: radial-gradient(circle, rgba(67,227,194,.40), rgba(67,227,194,0) 70%);
+      animation: orbB 28s ease-in-out infinite alternate; }
+    @keyframes orbA { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(60px,-30px,0) scale(1.1); } }
+    @keyframes orbB { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(-50px,40px,0) scale(1.08); } }
+
+    /* Word reveal */
+    .word { display:inline-block; opacity:0; transform: translateY(22px); filter: blur(6px);
+      animation: wordIn .9s cubic-bezier(.16,.84,.44,1) forwards; }
+    @keyframes wordIn { to { opacity:1; transform:none; filter:none; } }
+
+    /* ===== Form primitives ===== */
+    .f-label { display:block; font-size:13px; font-weight:600; color:rgba(10,20,48,.8); }
+    .f-label .req { color:#1D4EA2; margin-left:2px; }
+    .f-label .opt-hint { color:rgba(10,20,48,.4); font-weight:400; }
+    .f-input {
+      margin-top:6px; width:100%; border-radius:8px;
+      border:1px solid rgba(0,0,0,.10); background:rgba(245,247,251,.5);
+      padding:10px 12px; font-size:14px; color:#0A1430; line-height:1.5;
+      transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .f-input::placeholder { color:rgba(10,20,48,.38); }
+    .f-input:focus { outline:none; background:#fff; border-color:rgba(29,78,162,.5); box-shadow:0 0 0 4px rgba(67,227,194,.15); }
+
+    /* Pill options (radio / checkbox) */
+    .opts { margin-top:8px; display:flex; flex-wrap:wrap; gap:8px; }
+    .opt { cursor:pointer; position:relative; }
+    .opt input { position:absolute; opacity:0; width:1px; height:1px; pointer-events:none; }
+    .opt span {
+      display:inline-flex; align-items:center; gap:6px;
+      padding:7px 13px; border-radius:9999px; font-size:13px; font-weight:500;
+      border:1px solid rgba(0,0,0,.10); background:rgba(245,247,251,.6); color:#0A1430;
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s cubic-bezier(.2,.8,.2,1);
+    }
+    .opt:hover span { border-color:rgba(29,78,162,.35); transform: translateY(-1px); }
+    .opt input:checked + span { background:#1D4EA2; color:#fff; border-color:#1D4EA2; }
+    .opt input:focus-visible + span { box-shadow:0 0 0 4px rgba(67,227,194,.35); }
+    .opt input:disabled + span { opacity:.4; cursor:not-allowed; transform:none; }
+
+    /* Consent checkboxes */
+    .consent { display:flex; gap:12px; align-items:flex-start; cursor:pointer;
+      padding:14px 16px; border-radius:12px; border:1px solid rgba(0,0,0,.08); background:rgba(245,247,251,.6);
+      transition: border-color .2s ease, background-color .2s ease; }
+    .consent:hover { border-color:rgba(29,78,162,.3); }
+    .consent input { margin-top:2px; width:18px; height:18px; flex:none; accent-color:#1D4EA2; }
+
+    /* Section headers */
+    .f-section { padding-top:28px; border-top:1px solid rgba(0,0,0,.06); }
+    .f-section:first-of-type { padding-top:0; border-top:0; }
+    .f-step { width:30px; height:30px; flex:none; border-radius:9px; display:grid; place-items:center;
+      font: 700 13px/1 Sora, system-ui, sans-serif; color:#fff;
+      background: linear-gradient(135deg, #1D4EA2, #43E3C2); box-shadow:0 8px 18px -8px rgba(29,78,162,.6); }
+
+    /* Errors */
+    .field-error { display:none; margin-top:6px; font-size:12.5px; color:#B42318; }
+    [data-field].has-error .field-error { display:block; }
+    [data-field].has-error .f-input { border-color:#F04438; background:#FFFBFA; }
+    [data-field].has-error .opt span { border-color:rgba(240,68,56,.45); }
+    [data-field].has-error .consent { border-color:rgba(240,68,56,.55); background:#FFFBFA; }
+
+    /* WhatsApp group button */
+    .btn-whatsapp { background:#1DA851; box-shadow:0 10px 24px -10px rgba(29,168,81,.6);
+      transition: background-color .2s ease, transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease; }
+    .btn-whatsapp:hover { background:#178F44; transform: translateY(-1px); box-shadow:0 16px 32px -12px rgba(29,168,81,.65); }
+    .btn-whatsapp:active { transform: translateY(1px) scale(.99); }
+    .btn-whatsapp:focus-visible { outline:none; box-shadow:0 0 0 4px rgba(37,211,102,.35); }
+
+    /* Conditional reveal */
+    .cond { animation: condIn .35s cubic-bezier(.16,.84,.44,1); }
+    @keyframes condIn { from { opacity:0; transform: translateY(-6px); } to { opacity:1; transform:none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb, .word, .cond { animation: none !important; opacity:1 !important; transform:none !important; filter:none !important; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen">
+
+  <!-- NAV -->
+  <header class="fixed top-0 inset-x-0 z-50 nav-blur bg-white/70 border-b border-black/5">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <img src="band_assets/logo-icon.png" alt="SVC Tech AI Solutions" class="h-8 w-auto object-contain"/>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-[15px] text-ink tracking-tight">SVC Tech AI</div>
+          <div class="text-[10px] uppercase tracking-[0.18em] text-ink/55">Solutions Pvt. Ltd.</div>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-9 text-[14px] font-medium text-ink/75">
+        <a href="apps.html"      class="hover:text-ink transition-colors">Apps</a>
+        <a href="services.html"  class="hover:text-ink transition-colors">Services</a>
+        <a href="education.html" class="hover:text-ink transition-colors">Education</a>
+        <a href="about.html"     class="hover:text-ink transition-colors">About</a>
+        <a href="hackathon.html" class="nav-active">Hackathon</a>
+        <a href="contact.html"   class="hover:text-ink transition-colors">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="mailto:contact@svctechai.com" class="hidden sm:inline-flex btn btn-outline text-sm px-4 py-2 rounded-lg">Email us</a>
+        <a href="#register" class="btn btn-primary text-sm px-4 py-2 rounded-lg">
+          Register
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-black/10 text-ink/80 hover:bg-black/5 transition-colors">
+          <svg id="navIconOpen" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg id="navIconClose" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav panel -->
+    <nav id="mobileNav" class="lg:hidden hidden border-t border-black/5 bg-white/95 nav-blur">
+      <div class="max-w-7xl mx-auto px-5 py-3 flex flex-col text-[15px] font-medium text-ink/80">
+        <a href="apps.html"      class="py-3 border-b border-black/5 hover:text-ink transition-colors">Apps</a>
+        <a href="services.html"  class="py-3 border-b border-black/5 hover:text-ink transition-colors">Services</a>
+        <a href="education.html" class="py-3 border-b border-black/5 hover:text-ink transition-colors">Education</a>
+        <a href="about.html"     class="py-3 border-b border-black/5 hover:text-ink transition-colors">About</a>
+        <a href="hackathon.html" class="py-3 border-b border-black/5 text-navy">Hackathon</a>
+        <a href="contact.html"   class="py-3 border-b border-black/5 hover:text-ink transition-colors">Contact</a>
+        <a href="#register"      class="btn btn-primary justify-center mt-4 mb-1 px-5 py-3 rounded-xl">Register now</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="relative pt-32 pb-12 lg:pt-40 lg:pb-16 page-hero overflow-hidden">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="absolute inset-0 light-grid pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="chip word" style="animation-delay:0ms"><span class="w-1.5 h-1.5 rounded-full bg-mint pulse-dot"></span> Registrations open</span>
+        <h1 class="mt-5 font-display font-bold text-[40px] sm:text-[52px] lg:text-[62px] leading-[1.04] tracking-tightest text-ink">
+          <span class="word" style="animation-delay:80ms">SVC</span>
+          <span class="word text-gradient" style="animation-delay:160ms">AIML</span>
+          <span class="word" style="animation-delay:240ms">Hackathon</span>
+        </h1>
+        <p class="mt-5 max-w-2xl text-[17px] leading-[1.7] text-ink/65 word" style="animation-delay:400ms">
+          Join SVC's <b class="text-ink">48-hour AIML Hackathon</b>! Showcase your skills, build innovative solutions,
+          collaborate with talented people and stand a chance to win exciting prizes.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 word" style="animation-delay:520ms">
+          <div class="flex items-baseline gap-2">
+            <span class="font-display font-bold text-ink text-xl">48h</span>
+            <span class="text-xs text-ink/55 uppercase tracking-[0.16em]">Build sprint</span>
+          </div>
+          <span class="hidden sm:block w-px h-5 bg-ink/10"></span>
+          <div class="flex items-baseline gap-2">
+            <span class="font-display font-bold text-ink text-xl">Online</span>
+            <span class="text-xs text-ink/55 uppercase tracking-[0.16em]">Join from anywhere</span>
+          </div>
+          <span class="hidden sm:block w-px h-5 bg-ink/10"></span>
+          <div class="flex items-baseline gap-2">
+            <span class="font-display font-bold text-ink text-xl">Solo / Team</span>
+            <span class="text-xs text-ink/55 uppercase tracking-[0.16em]">Your choice</span>
+          </div>
+        </div>
+
+        <div class="mt-7 flex flex-wrap gap-3 word" style="animation-delay:640ms">
+          <a href="#register" class="btn btn-primary px-5 py-3 rounded-xl">Register now
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="mailto:contact@svctechai.com?subject=AIML%20Hackathon" class="btn btn-outline px-5 py-3 rounded-xl">Ask a question</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTRATION FORM -->
+  <section id="register" class="py-16 lg:py-24 bg-white scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10">
+
+      <div class="lg:col-span-8">
+        <div class="relative">
+          <div class="absolute -inset-6 rounded-[28px] bg-gradient-to-br from-sky/20 via-mint/10 to-royal/10 blur-2xl"></div>
+          <form id="hackathonForm" class="relative rounded-2xl bg-white border border-black/5 shadow-lift p-6 sm:p-7 lg:p-9 space-y-8" novalidate>
+
+            <div>
+              <h2 class="font-display font-bold text-[24px] sm:text-[28px] tracking-tightest text-ink">Registration form</h2>
+              <p class="mt-1.5 text-[14px] text-ink/55">Questions marked <span class="text-royal font-semibold">*</span> are required. It takes about 3 minutes.</p>
+            </div>
+
+            <!-- Honeypot (spam trap — leave empty) -->
+            <div class="hidden" aria-hidden="true">
+              <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"/></label>
+            </div>
+
+            <!-- ============ 1. PERSONAL ============ -->
+            <div role="group" class="f-section space-y-5">
+              <div class="flex items-center gap-3">
+                <span class="f-step">1</span>
+                <span class="font-display font-semibold text-ink text-[18px]">Personal Information</span>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div data-field>
+                  <label class="f-label" for="fullName">Full Name<span class="req">*</span></label>
+                  <input id="fullName" name="fullName" type="text" required maxlength="120" autocomplete="name" placeholder="Your full name" class="f-input"/>
+                  <p class="field-error">Please enter your full name.</p>
+                </div>
+                <div data-field>
+                  <label class="f-label" for="email">Email Address<span class="req">*</span></label>
+                  <input id="email" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="you@example.com" class="f-input"/>
+                  <p class="field-error">Please enter a valid email address.</p>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div data-field>
+                  <label class="f-label" for="phone">WhatsApp / Contact Number<span class="req">*</span></label>
+                  <input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210"
+                    maxlength="20" class="f-input"/>
+                  <p class="field-error">Please enter a valid phone number (at least 10 digits).</p>
+                </div>
+                <div data-field>
+                  <label class="f-label" for="city">City<span class="req">*</span></label>
+                  <input id="city" name="city" type="text" required maxlength="80" autocomplete="address-level2" placeholder="Hyderabad" class="f-input"/>
+                  <p class="field-error">Please enter your city.</p>
+                </div>
+              </div>
+
+              <div data-field>
+                <span class="f-label" id="roleLabel">What best describes you?<span class="req">*</span></span>
+                <div class="opts" role="radiogroup" aria-labelledby="roleLabel">
+                  <label class="opt"><input type="radio" name="role" value="Student" required/><span>Student</span></label>
+                  <label class="opt"><input type="radio" name="role" value="Working Professional"/><span>Working Professional</span></label>
+                  <label class="opt"><input type="radio" name="role" value="Intern"/><span>Intern</span></label>
+                  <label class="opt"><input type="radio" name="role" value="Fresher / Recent Graduate"/><span>Fresher / Recent Graduate</span></label>
+                  <label class="opt"><input type="radio" name="role" value="Freelancer"/><span>Freelancer</span></label>
+                  <label class="opt"><input type="radio" name="role" value="Other"/><span>Other</span></label>
+                </div>
+                <div class="cond hidden mt-3" data-show-if="role" data-values="Other">
+                  <input name="roleOther" type="text" maxlength="80" placeholder="Please specify" aria-label="Please specify what describes you" class="f-input sm:max-w-sm"/>
+                </div>
+                <p class="field-error">Please choose an option.</p>
+              </div>
+            </div>
+
+            <!-- ============ 2. EDUCATION / PROFESSIONAL ============ -->
+            <div role="group" class="f-section space-y-5">
+              <div class="flex items-center gap-3">
+                <span class="f-step">2</span>
+                <span class="font-display font-semibold text-ink text-[18px]">Education / Professional Details</span>
+              </div>
+
+              <p id="roleHint" class="text-[13px] text-ink/55 rounded-lg bg-cloud border border-black/5 px-3 py-2.5">
+                Choose what best describes you in Section 1 to see the questions that apply to you.
+              </p>
+
+              <div class="cond hidden" data-show-if="role" data-values="Student|Intern|Fresher / Recent Graduate|Other" data-field>
+                <label class="f-label" for="college">College / University Name</label>
+                <input id="college" name="college" type="text" maxlength="160" placeholder="e.g. JNTU Hyderabad" class="f-input"/>
+              </div>
+
+              <div class="cond hidden grid sm:grid-cols-2 gap-4" data-show-if="role" data-values="Student|Working Professional|Intern|Fresher / Recent Graduate|Freelancer|Other">
+                <div data-field>
+                  <label class="f-label" for="qualification">Course / Degree / Highest Qualification</label>
+                  <input id="qualification" name="qualification" type="text" maxlength="120" placeholder="e.g. B.Tech CSE" class="f-input"/>
+                </div>
+                <div data-field>
+                  <label class="f-label" for="year">Year of Study / Graduation Year</label>
+                  <input id="year" name="year" type="text" maxlength="40" placeholder="e.g. 3rd year / 2025" class="f-input"/>
+                </div>
+              </div>
+
+              <div class="cond hidden grid sm:grid-cols-2 gap-4" data-show-if="role" data-values="Working Professional|Intern|Freelancer|Other">
+                <div data-field>
+                  <label class="f-label" for="company">Company Name</label>
+                  <input id="company" name="company" type="text" maxlength="120" autocomplete="organization" placeholder="e.g. Infosys" class="f-input"/>
+                </div>
+                <div data-field>
+                  <label class="f-label" for="designation">Current Designation / Job Role</label>
+                  <input id="designation" name="designation" type="text" maxlength="120" autocomplete="organization-title" placeholder="e.g. Software Engineer" class="f-input"/>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============ 3. TECHNICAL ============ -->
+            <div role="group" class="f-section space-y-5">
+              <div class="flex items-center gap-3">
+                <span class="f-step">3</span>
+                <span class="font-display font-semibold text-ink text-[18px]">Technical Background</span>
+              </div>
+
+              <div data-field>
+                <span class="f-label">Which technologies or programming languages do you know? <span class="opt-hint">(select all that apply)</span></span>
+                <div class="opts">
+                  <label class="opt"><input type="checkbox" name="technologies" value="Python"/><span>Python</span></label>
+                  <label class="opt"><input type="checkbox" name="technologies" value="Java"/><span>Java</span></label>
+                  <label class="opt"><input type="checkbox" name="technologies" value="C / C++"/><span>C / C++</span></label>
+                  <label class="opt"><input type="checkbox" name="technologies" value="SQL"/><span>SQL</span></label>
+                  <label class="opt"><input type="checkbox" name="technologies" value="Machine Learning"/><span>Machine Learning</span></label>
+                  <label class="opt"><input type="checkbox" name="technologies" value="Deep Learning"/><span>Deep Learning</span></label>
+                  <label class="opt"><input type="checkbox" name="technologies" value="Generative AI"/><span>Generative AI</span></label>
+                  <label class="opt"><input type="checkbox" name="technologies" value="Web Development"/><span>Web Development</span></label>
+                  <label class="opt"><input type="checkbox" name="technologies" value="Other"/><span>Other</span></label>
+                </div>
+                <div class="cond hidden mt-3" data-show-if="technologies" data-values="Other">
+                  <input name="technologiesOther" type="text" maxlength="160" placeholder="Other technologies (comma separated)" aria-label="Other technologies" class="f-input"/>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div data-field>
+                  <span class="f-label">What is your current technical experience level?</span>
+                  <div class="opts">
+                    <label class="opt"><input type="radio" name="experience" value="Beginner"/><span>Beginner</span></label>
+                    <label class="opt"><input type="radio" name="experience" value="Intermediate"/><span>Intermediate</span></label>
+                    <label class="opt"><input type="radio" name="experience" value="Advanced"/><span>Advanced</span></label>
+                  </div>
+                </div>
+                <div data-field>
+                  <span class="f-label">Have you worked on any AI/ML projects before?</span>
+                  <div class="opts">
+                    <label class="opt"><input type="radio" name="aiProjects" value="Yes"/><span>Yes</span></label>
+                    <label class="opt"><input type="radio" name="aiProjects" value="No"/><span>No</span></label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div data-field>
+                  <label class="f-label" for="github">GitHub Profile URL <span class="opt-hint">(optional)</span></label>
+                  <input id="github" name="github" type="url" maxlength="200" inputmode="url" placeholder="https://github.com/username" class="f-input" data-autoscheme/>
+                  <p class="field-error">Please enter a valid URL.</p>
+                </div>
+                <div data-field>
+                  <label class="f-label" for="linkedin">LinkedIn Profile URL <span class="opt-hint">(optional)</span></label>
+                  <input id="linkedin" name="linkedin" type="url" maxlength="200" inputmode="url" placeholder="https://linkedin.com/in/username" class="f-input" data-autoscheme/>
+                  <p class="field-error">Please enter a valid URL.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============ 4. PARTICIPATION ============ -->
+            <div role="group" class="f-section space-y-5">
+              <div class="flex items-center gap-3">
+                <span class="f-step">4</span>
+                <span class="font-display font-semibold text-ink text-[18px]">Hackathon Participation</span>
+              </div>
+
+              <div data-field>
+                <span class="f-label">How would you like to participate?</span>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="participation" value="Individual"/><span>Individual</span></label>
+                  <label class="opt"><input type="radio" name="participation" value="Team"/><span>Team</span></label>
+                </div>
+              </div>
+
+              <div class="cond hidden space-y-4" data-show-if="participation" data-values="Team">
+                <div data-field>
+                  <label class="f-label" for="teamName">Team Name</label>
+                  <input id="teamName" name="teamName" type="text" maxlength="80" placeholder="e.g. Neural Ninjas" class="f-input sm:max-w-sm"/>
+                </div>
+                <div data-field>
+                  <label class="f-label" for="teamMembers">Team Members' Names and Contact Details</label>
+                  <textarea id="teamMembers" name="teamMembers" rows="4" maxlength="1500"
+                    placeholder="One member per line — Name, email, phone&#10;e.g. Ravi Kumar, ravi@example.com, +91 90000 00000" class="f-input leading-[1.6]"></textarea>
+                </div>
+              </div>
+
+              <div data-field>
+                <span class="f-label">What are you most interested in building?</span>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="buildInterest" value="AI-powered applications"/><span>AI-powered applications</span></label>
+                  <label class="opt"><input type="radio" name="buildInterest" value="Machine Learning solutions"/><span>Machine Learning solutions</span></label>
+                  <label class="opt"><input type="radio" name="buildInterest" value="Generative AI applications"/><span>Generative AI applications</span></label>
+                  <label class="opt"><input type="radio" name="buildInterest" value="Automation tools"/><span>Automation tools</span></label>
+                  <label class="opt"><input type="radio" name="buildInterest" value="Data Science projects"/><span>Data Science projects</span></label>
+                  <label class="opt"><input type="radio" name="buildInterest" value="Open to exploring ideas"/><span>Open to exploring ideas</span></label>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============ 5. COMMUNITY ============ -->
+            <div role="group" class="f-section space-y-5">
+              <div class="flex items-center gap-3">
+                <span class="f-step">5</span>
+                <span class="font-display font-semibold text-ink text-[18px]">SVC Community</span>
+              </div>
+
+              <div data-field>
+                <span class="f-label">How did you hear about SVC's hackathon?</span>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="heardFrom" value="Instagram"/><span>Instagram</span></label>
+                  <label class="opt"><input type="radio" name="heardFrom" value="LinkedIn"/><span>LinkedIn</span></label>
+                  <label class="opt"><input type="radio" name="heardFrom" value="WhatsApp"/><span>WhatsApp</span></label>
+                  <label class="opt"><input type="radio" name="heardFrom" value="Friends / Referrals"/><span>Friends / Referrals</span></label>
+                  <label class="opt"><input type="radio" name="heardFrom" value="College"/><span>College</span></label>
+                  <label class="opt"><input type="radio" name="heardFrom" value="Other"/><span>Other</span></label>
+                </div>
+                <div class="cond hidden mt-3" data-show-if="heardFrom" data-values="Other">
+                  <input name="heardFromOther" type="text" maxlength="120" placeholder="Please specify" aria-label="Where did you hear about the hackathon" class="f-input sm:max-w-sm"/>
+                </div>
+              </div>
+
+              <div data-field>
+                <span class="f-label">Would you be interested in SVC's upcoming programs? <span class="opt-hint">(select all that apply)</span></span>
+                <div class="opts" id="programsGroup">
+                  <label class="opt"><input type="checkbox" name="programs" value="AI/ML Training"/><span>AI/ML Training</span></label>
+                  <label class="opt"><input type="checkbox" name="programs" value="Data Science Training"/><span>Data Science Training</span></label>
+                  <label class="opt"><input type="checkbox" name="programs" value="Internship Opportunities"/><span>Internship Opportunities</span></label>
+                  <label class="opt"><input type="checkbox" name="programs" value="Placement Assistance"/><span>Placement Assistance</span></label>
+                  <label class="opt"><input type="checkbox" name="programs" value="Not Interested Currently" data-exclusive/><span>Not Interested Currently</span></label>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============ 6. CONFIRMATION ============ -->
+            <div role="group" class="f-section space-y-3">
+              <div class="flex items-center gap-3">
+                <span class="f-step">6</span>
+                <span class="font-display font-semibold text-ink text-[18px]">Confirmation</span>
+              </div>
+
+              <div data-field>
+                <label class="consent">
+                  <input type="checkbox" name="agreeTerms" value="Yes" required/>
+                  <span class="text-[14px] text-ink/80 leading-[1.6]">I agree to participate in the 48-hour online hackathon and receive event-related updates.<span class="text-royal font-semibold">*</span></span>
+                </label>
+                <p class="field-error">Please confirm to complete your registration.</p>
+              </div>
+
+              <div data-field>
+                <label class="consent">
+                  <input type="checkbox" name="marketingConsent" value="Yes"/>
+                  <span class="text-[14px] text-ink/80 leading-[1.6]">I consent to receiving information about SVC courses, internships and future events. <span class="text-ink/40">(optional)</span></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button id="hackathonSubmit" type="submit" class="btn btn-primary px-6 py-3 rounded-xl">
+                Submit registration
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="text-[13px] text-ink/55">We'll send event updates to your email and WhatsApp.</div>
+            </div>
+
+            <div id="hackathonThanks" class="hidden rounded-xl bg-mint/15 border border-mint/40 text-ink p-4 text-[14px] leading-[1.6]" role="status" tabindex="-1">
+              <b>You're registered! 🎉</b> Thanks for signing up for SVC's AIML Hackathon. We'll share the schedule, problem statements and joining details with you soon.
+              <b>Next step:</b> join the hackathon WhatsApp group below so you don't miss any updates.
+            </div>
+            <div id="hackathonError" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-800 p-4 text-[14px]" role="alert"></div>
+
+            <!-- Join WhatsApp group -->
+            <div class="rounded-xl border border-[#25D366]/35 bg-[#25D366]/[0.07] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+              <div class="flex items-start gap-3">
+                <span class="w-10 h-10 rounded-full bg-[#25D366] text-white grid place-items-center flex-none" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0012.04 2zm5.8 14.13c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.71-2 .96-2.28.25-.27.55-.34.73-.34l.52.01c.17.01.39-.06.61.47.23.55.77 1.89.84 2.03.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.28-.12.56.16.27.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.58.75 1.86.88.27.14.45.2.52.32.07.11.07.66-.17 1.33z"/></svg>
+                </span>
+                <div>
+                  <div class="font-semibold text-ink text-[15px]">Join the hackathon WhatsApp group</div>
+                  <div class="text-[13px] text-ink/60 leading-[1.6]">Get announcements, schedules and problem statements first.</div>
+                </div>
+              </div>
+              <a href="https://chat.whatsapp.com/KYZ7HL4NgdpLJfRQPB9Nh9" target="_blank" rel="noopener"
+                 class="btn-whatsapp inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-[14px] font-semibold text-white flex-none">
+                Join WhatsApp group
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="lg:col-span-4">
+        <div class="lg:sticky lg:top-24 space-y-5">
+          <div class="rounded-2xl bg-cloud border border-black/5 p-6">
+            <div class="text-[11px] uppercase tracking-[0.18em] text-ink/45 font-semibold">At a glance</div>
+            <ul class="mt-4 space-y-4 text-ink">
+              <li class="flex items-start gap-3">
+                <span class="w-10 h-10 rounded-lg bg-white grid place-items-center text-royal shadow-soft flex-none">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <div class="font-semibold">48 hours</div>
+                  <div class="text-[13px] text-ink/60 leading-[1.6]">Ideate, build and demo a working solution.</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-10 h-10 rounded-lg bg-white grid place-items-center text-royal shadow-soft flex-none">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <div class="font-semibold">Fully online</div>
+                  <div class="text-[13px] text-ink/60 leading-[1.6]">Participate from anywhere — all you need is a laptop.</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-10 h-10 rounded-lg bg-white grid place-items-center text-royal shadow-soft flex-none">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 14.5c3 0 5 1.6 5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <div class="font-semibold">Solo or team</div>
+                  <div class="text-[13px] text-ink/60 leading-[1.6]">Register individually or bring your team along.</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-10 h-10 rounded-lg bg-white grid place-items-center text-royal shadow-soft flex-none">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M8 4h8v5a4 4 0 01-8 0V4zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 20h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <div class="font-semibold">Exciting prizes</div>
+                  <div class="text-[13px] text-ink/60 leading-[1.6]">Stand out and win rewards for the best solutions.</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-black/5 p-6 shadow-soft">
+            <div class="text-[11px] uppercase tracking-[0.18em] text-ink/45 font-semibold">Questions?</div>
+            <p class="mt-3 text-[14px] text-ink/65 leading-[1.7]">For anything about registration, teams or the event, write to us.</p>
+            <a class="mt-3 inline-flex font-semibold text-royal hover:text-ink transition-colors text-[15px]" href="mailto:contact@svctechai.com?subject=AIML%20Hackathon">contact@svctechai.com</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink text-white/70">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5">
+          <div class="flex items-center gap-3">
+            <img src="band_assets/logo-icon.png" alt="SVC" class="h-10 w-auto object-contain bg-white rounded-lg p-1.5"/>
+            <div class="leading-tight">
+              <div class="font-display font-bold text-white">SVC Tech AI Solutions</div>
+              <div class="text-[11px] uppercase tracking-[0.18em] text-white/45">Private Limited</div>
+            </div>
+          </div>
+          <p class="mt-5 max-w-md text-[15px] leading-[1.7]">Strategic Vision Coder — building intelligent, scalable and future-ready AI systems that help businesses innovate, automate and grow with confidence.</p>
+        </div>
+        <div class="lg:col-span-2">
+          <div class="text-white font-display font-semibold text-sm uppercase tracking-wider">Explore</div>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="apps.html"      class="hover:text-white transition-colors">Apps</a></li>
+            <li><a href="services.html"  class="hover:text-white transition-colors">Services</a></li>
+            <li><a href="education.html" class="hover:text-white transition-colors">Education</a></li>
+            <li><a href="about.html"     class="hover:text-white transition-colors">About</a></li>
+            <li><a href="hackathon.html" class="hover:text-white transition-colors">Hackathon</a></li>
+            <li><a href="contact.html"   class="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-2">
+          <div class="text-white font-display font-semibold text-sm uppercase tracking-wider">Contact</div>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="mailto:contact@svctechai.com" class="hover:text-white transition-colors">contact@svctechai.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
+        <div>© 2026 SVC Tech AI Solutions Private Limited. All rights reserved.</div>
+        <div class="flex items-center gap-5">
+          <a href="#" class="hover:text-white transition-colors">Privacy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms</a>
+          <a href="#" class="hover:text-white transition-colors">Security</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,14 +1,14 @@
 /* ============ SVC Tech AI — Contact form → Google Sheets ============ */
 (function () {
   var SOURCE_LABELS = {
-    products: 'Products inquiry',
+    apps: 'Apps inquiry',
     services: 'Services inquiry',
     education: 'Education / Academy inquiry',
     contact: 'General contact',
   };
 
   var SOURCE_INTEREST = {
-    products: 'Products',
+    apps: 'Apps',
     services: 'Services',
     education: 'Education',
   };

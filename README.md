@@ -7,11 +7,12 @@ Marketing and academy website for **SVC Tech AI Solutions Private Limited** — 
 | Page | File | Description |
 |------|------|-------------|
 | Home | [`index.html`](index.html) | Hero, capabilities, why SVC, engagement model, industries, testimonial |
-| Products | [`products.html`](products.html) | AI-native product suite and integrations |
+| Apps | [`apps.html`](apps.html) | SVC's own AI copilots — real estate, education, and more launching soon |
 | Services | [`services.html`](services.html) | Engineering practices and delivery process |
 | Education | [`education.html`](education.html) | SVC Academy — career tracks, formats, faculty |
 | About | [`about.html`](about.html) | Mission, principles, history, vision |
 | Contact | [`contact.html`](contact.html) | Enquiry form and direct contact details |
+| Hackathon | [`hackathon.html`](hackathon.html) | AIML Hackathon registration form (separate from the contact form) |
 
 ## Tech stack
 
@@ -42,14 +43,14 @@ Submissions are saved to **one Google Spreadsheet** with **four tabs** — route
 | Tab | When it's used |
 |-----|----------------|
 | **Contact** | Home, About, or direct visit to Contact page |
-| **Products** | User clicked from Products page (`?from=products`) |
+| **Apps** | User clicked from Apps page (`?from=apps`) |
 | **Services** | User clicked from Services page (`?from=services`) |
 | **Education** | User clicked from Education page (`?from=education`) |
 
 ### 1. Create the spreadsheet
 
 1. In [Google Drive](https://drive.google.com), create a new **Google Sheet**.
-2. (Optional) Create tabs named `Contact`, `Products`, `Services`, `Education` — or let the Apps Script create them on first submission.
+2. (Optional) Create tabs named `Contact`, `Apps`, `Services`, `Education` — or let the Apps Script create them on first submission.
 3. Each tab uses these column headers (added automatically if missing):
 
    `Timestamp` | `Source` | `Full Name` | `Work Email` | `Company` | `Phone` | `Areas of Interest` | `Project Brief` | `Budget Range` | `Timeline`
@@ -73,11 +74,17 @@ In your Vercel project → **Settings → Environment Variables**, add:
 
 Redeploy the site after saving the variable.
 
+### Hackathon registrations
+
+[`hackathon.html`](hackathon.html) posts to `/api/hackathon` ([`api/hackathon.js`](api/hackathon.js)), which uses the **same** `GOOGLE_SCRIPT_URL`. The Apps Script writes these rows to a fifth tab, **Hackathon**, with its own columns (one per registration question). The tab and headers are created automatically on the first registration.
+
+After updating [`google-apps-script/contact-form.gs`](google-apps-script/contact-form.gs), redeploy it so the live web app picks up the change: **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**. Editing the existing deployment keeps the same URL, so nothing changes in Vercel.
+
 ### Flow
 
 ```
-User on Products → contact.html?from=products → form submits with source=products
-  → /api/contact (Vercel) → Google Apps Script → new row in "Products" tab
+User on Apps → contact.html?from=apps → form submits with source=apps
+  → /api/contact (Vercel) → Google Apps Script → new row in "Apps" tab
 ```
 
 The script URL stays server-side only; it is not exposed in the website code.
@@ -86,13 +93,15 @@ The script URL stays server-side only; it is not exposed in the website code.
 
 ```
 .
-├── index.html / products.html / services.html / education.html / about.html / contact.html
+├── index.html / apps.html / services.html / education.html / about.html / contact.html
 ├── assets/
 │   ├── styles.css       # shared styles, animations
 │   ├── site.js          # nav toggle, scroll-reveal, count-up
-│   └── forms.js         # contact form submission
+│   ├── forms.js         # contact form submission
+│   └── hackathon.js     # hackathon registration form (conditional questions + submit)
 ├── api/
-│   └── contact.js       # Vercel serverless → Google Sheets
+│   ├── contact.js       # Vercel serverless → Google Sheets
+│   └── hackathon.js     # Vercel serverless → Google Sheets ("Hackathon" tab)
 ├── google-apps-script/
 │   └── contact-form.gs  # paste into Google Apps Script
 ├── band_assets/         # logo and brand assets

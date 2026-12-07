@@ -1,7 +1,9 @@
 /**
- * Vercel serverless function — forwards AIML Hackathon registrations to Google Sheets
- * via the same Google Apps Script web app (GOOGLE_SCRIPT_URL) used by the contact form.
- * Rows land in the "Hackathon" tab.
+ * Vercel serverless function — forwards AIML Hackathon registrations to Google Sheets.
+ *
+ * Uses HACKATHON_SCRIPT_URL: the web app URL of google-apps-script/hackathon-form.gs,
+ * deployed from its own "Hackathon Registrations" Google Sheet.
+ * Falls back to GOOGLE_SCRIPT_URL (the contact form's sheet, "Hackathon" tab) if unset.
  */
 const REQUIRED = {
   fullName: 'Full name',
@@ -32,10 +34,10 @@ export default async function handler(req, res) {
   // Honeypot: bots fill hidden fields — pretend success, store nothing
   if (body.website) return res.status(200).json({ success: true });
 
-  const scriptUrl = process.env.GOOGLE_SCRIPT_URL;
+  const scriptUrl = process.env.HACKATHON_SCRIPT_URL || process.env.GOOGLE_SCRIPT_URL;
   if (!scriptUrl) {
     return res.status(500).json({
-      error: 'Registration is not configured yet. Please set GOOGLE_SCRIPT_URL in Vercel.',
+      error: 'Registration is not configured yet. Please set HACKATHON_SCRIPT_URL in Vercel.',
     });
   }
 

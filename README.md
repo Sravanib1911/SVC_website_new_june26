@@ -71,14 +71,23 @@ In your Vercel project → **Settings → Environment Variables**, add:
 | Name | Value |
 |------|--------|
 | `GOOGLE_SCRIPT_URL` | The Web app URL from step 2 |
+| `HACKATHON_SCRIPT_URL` | Web app URL of the hackathon sheet's script (see below) |
 
 Redeploy the site after saving the variable.
 
-### Hackathon registrations
+### Hackathon registrations → their own Google Sheet
 
-[`hackathon.html`](hackathon.html) posts to `/api/hackathon` ([`api/hackathon.js`](api/hackathon.js)), which uses the **same** `GOOGLE_SCRIPT_URL`. The Apps Script writes these rows to a fifth tab, **Hackathon**, with its own columns (one per registration question). The tab and headers are created automatically on the first registration.
+[`hackathon.html`](hackathon.html) posts to `/api/hackathon` ([`api/hackathon.js`](api/hackathon.js)), which sends each registration to a **separate Google Sheet** via [`google-apps-script/hackathon-form.gs`](google-apps-script/hackathon-form.gs). Each registration is one row in its **Registrations** tab, one column per question. The tab and headers are created on the first registration.
 
-After updating [`google-apps-script/contact-form.gs`](google-apps-script/contact-form.gs), redeploy it so the live web app picks up the change: **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**. Editing the existing deployment keeps the same URL, so nothing changes in Vercel.
+1. In [Google Drive](https://drive.google.com), create a new Google Sheet, e.g. **SVC AIML Hackathon Registrations**.
+2. **Extensions → Apps Script**, delete the default code, paste [`hackathon-form.gs`](google-apps-script/hackathon-form.gs), **Save**.
+3. **Deploy → New deployment → Web app** · Execute as: **Me** · Who has access: **Anyone** → **Deploy**, authorise, and copy the **Web app URL** (ends in `/exec`).
+4. In Vercel → **Settings → Environment Variables**, add `HACKATHON_SCRIPT_URL` = that URL, then **redeploy** the site.
+5. Submit a test registration on `/hackathon.html` and check the new row in the sheet.
+
+If `HACKATHON_SCRIPT_URL` is not set, registrations fall back to `GOOGLE_SCRIPT_URL` (the contact form's sheet, **Hackathon** tab, handled by `contact-form.gs`).
+
+After editing an Apps Script later: **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**. This keeps the same URL, so nothing changes in Vercel.
 
 ### Flow
 
@@ -103,7 +112,8 @@ The script URL stays server-side only; it is not exposed in the website code.
 │   ├── contact.js       # Vercel serverless → Google Sheets
 │   └── hackathon.js     # Vercel serverless → Google Sheets ("Hackathon" tab)
 ├── google-apps-script/
-│   └── contact-form.gs  # paste into Google Apps Script
+│   ├── contact-form.gs  # paste into the contact form's Google Sheet
+│   └── hackathon-form.gs # paste into the hackathon registrations Google Sheet
 ├── band_assets/         # logo and brand assets
 ├── serve.mjs            # local static dev server
 └── screenshot.mjs       # optional Puppeteer screenshot helper

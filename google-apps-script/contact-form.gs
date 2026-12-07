@@ -1,8 +1,9 @@
 /**
- * SVC Tech AI — Contact form → Google Sheets (multi-tab)
+ * SVC Tech AI — Contact form + Hackathon registration → Google Sheets (multi-tab)
  *
- * One spreadsheet, four tabs: Contact | Apps | Services | Education
+ * One spreadsheet, five tabs: Contact | Apps | Services | Education | Hackathon
  * Submissions are routed by the "source" field from the website.
+ * Hackathon registrations (source = "hackathon") use their own columns.
  *
  * Setup:
  * 1. Create a Google Sheet in Google Drive.
@@ -34,9 +35,46 @@ var HEADERS = [
   'Timeline',
 ];
 
+var HACKATHON_SHEET = 'Hackathon';
+
+var HACKATHON_HEADERS = [
+  'Timestamp',
+  'Full Name',
+  'Email Address',
+  'WhatsApp / Contact Number',
+  'City',
+  'What best describes you?',
+  'College / University',
+  'Course / Degree / Highest Qualification',
+  'Year of Study / Graduation Year',
+  'Company Name',
+  'Designation / Job Role',
+  'Technologies Known',
+  'Experience Level',
+  'Worked on AI/ML Projects?',
+  'GitHub Profile',
+  'LinkedIn Profile',
+  'Participation',
+  'Team Name',
+  'Team Members',
+  'Interested in Building',
+  'Heard About Us Via',
+  'Interested in SVC Programs',
+  'Agreed to Participate',
+  'Marketing Consent',
+];
+
+function joinList_(v) {
+  return Array.isArray(v) ? v.join(', ') : (v || '');
+}
+
 function getOrCreateSheet_(source) {
   var key = String(source || 'contact').toLowerCase();
   var sheetName = SHEET_MAP[key] || SHEET_MAP.contact;
+  return getOrCreateNamedSheet_(sheetName, HEADERS);
+}
+
+function getOrCreateNamedSheet_(sheetName, headers) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(sheetName);
 
@@ -45,8 +83,8 @@ function getOrCreateSheet_(source) {
   }
 
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(HEADERS);
-    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+    sheet.appendRow(headers);
+    sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
     sheet.setFrozenRows(1);
   }
 
@@ -61,6 +99,38 @@ function doPost(e) {
 
     var data = JSON.parse(e.postData.contents);
     var source = String(data.source || 'contact').toLowerCase();
+
+    if (source === 'hackathon') {
+      var hSheet = getOrCreateNamedSheet_(HACKATHON_SHEET, HACKATHON_HEADERS);
+      hSheet.appendRow([
+        new Date(),
+        data.fullName || '',
+        data.email || '',
+        data.phone ? "'" + data.phone : '', // keep leading + / 0 as text
+        data.city || '',
+        data.role || '',
+        data.college || '',
+        data.qualification || '',
+        data.year || '',
+        data.company || '',
+        data.designation || '',
+        joinList_(data.technologies),
+        data.experience || '',
+        data.aiProjects || '',
+        data.github || '',
+        data.linkedin || '',
+        data.participation || '',
+        data.teamName || '',
+        data.teamMembers || '',
+        data.buildInterest || '',
+        data.heardFrom || '',
+        joinList_(data.programs),
+        data.agreeTerms || '',
+        data.marketingConsent || '',
+      ]);
+      return jsonResponse_({ success: true, sheet: hSheet.getName() });
+    }
+
     var sheet = getOrCreateSheet_(source);
 
     sheet.appendRow([
@@ -86,7 +156,7 @@ function doGet() {
   return jsonResponse_({
     success: true,
     message: 'SVC contact form endpoint is active.',
-    sheets: Object.keys(SHEET_MAP).map(function (k) { return SHEET_MAP[k]; }),
+    sheets: Object.keys(SHEET_MAP).map(function (k) { return SHEET_MAP[k]; }).concat([HACKATHON_SHEET]),
   });
 }
 

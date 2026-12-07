@@ -12,6 +12,7 @@ Marketing and academy website for **SVC Tech AI Solutions Private Limited** — 
 | Education | [`education.html`](education.html) | SVC Academy — career tracks, formats, faculty |
 | About | [`about.html`](about.html) | Mission, principles, history, vision |
 | Contact | [`contact.html`](contact.html) | Enquiry form and direct contact details |
+| Hackathon | [`hackathon.html`](hackathon.html) | AIML Hackathon registration form (separate from the contact form) |
 
 ## Tech stack
 
@@ -73,6 +74,12 @@ In your Vercel project → **Settings → Environment Variables**, add:
 
 Redeploy the site after saving the variable.
 
+### Hackathon registrations
+
+[`hackathon.html`](hackathon.html) posts to `/api/hackathon` ([`api/hackathon.js`](api/hackathon.js)), which uses the **same** `GOOGLE_SCRIPT_URL`. The Apps Script writes these rows to a fifth tab, **Hackathon**, with its own columns (one per registration question). The tab and headers are created automatically on the first registration.
+
+After updating [`google-apps-script/contact-form.gs`](google-apps-script/contact-form.gs), redeploy it so the live web app picks up the change: **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**. Editing the existing deployment keeps the same URL, so nothing changes in Vercel.
+
 ### Flow
 
 ```
@@ -90,9 +97,11 @@ The script URL stays server-side only; it is not exposed in the website code.
 ├── assets/
 │   ├── styles.css       # shared styles, animations
 │   ├── site.js          # nav toggle, scroll-reveal, count-up
-│   └── forms.js         # contact form submission
+│   ├── forms.js         # contact form submission
+│   └── hackathon.js     # hackathon registration form (conditional questions + submit)
 ├── api/
-│   └── contact.js       # Vercel serverless → Google Sheets
+│   ├── contact.js       # Vercel serverless → Google Sheets
+│   └── hackathon.js     # Vercel serverless → Google Sheets ("Hackathon" tab)
 ├── google-apps-script/
 │   └── contact-form.gs  # paste into Google Apps Script
 ├── band_assets/         # logo and brand assets

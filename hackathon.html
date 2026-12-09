@@ -216,7 +216,7 @@
 
             <div>
               <h2 class="font-display font-bold text-[24px] sm:text-[28px] tracking-tightest text-ink">Registration form</h2>
-              <p class="mt-1.5 text-[14px] text-ink/55">Questions marked <span class="text-royal font-semibold">*</span> are required. It takes about 3 minutes.</p>
+              <p class="mt-1.5 text-[14px] text-ink/55">Questions marked <span class="text-royal font-semibold">*</span> are required. Takes less than a minute.</p>
             </div>
 
             <!-- Honeypot (spam trap — leave empty) -->
@@ -224,42 +224,40 @@
               <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"/></label>
             </div>
 
-            <!-- ============ 1. PERSONAL ============ -->
-            <div role="group" class="f-section space-y-5">
-              <div class="flex items-center gap-3">
-                <span class="f-step">1</span>
-                <span class="font-display font-semibold text-ink text-[18px]">Personal Information</span>
+            <div class="space-y-5">
+              <div data-field>
+                <label class="f-label" for="fullName">Full Name<span class="req">*</span></label>
+                <input id="fullName" name="fullName" type="text" required maxlength="120" autocomplete="name" placeholder="Your full name" class="f-input"/>
+                <p class="field-error">Please enter your full name.</p>
               </div>
 
               <div class="grid sm:grid-cols-2 gap-4">
-                <div data-field>
-                  <label class="f-label" for="fullName">Full Name<span class="req">*</span></label>
-                  <input id="fullName" name="fullName" type="text" required maxlength="120" autocomplete="name" placeholder="Your full name" class="f-input"/>
-                  <p class="field-error">Please enter your full name.</p>
-                </div>
                 <div data-field>
                   <label class="f-label" for="email">Email Address<span class="req">*</span></label>
-                  <input id="email" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="you@example.com" class="f-input"/>
+                  <input id="email" name="email" type="email" required maxlength="160" autocomplete="email" inputmode="email" placeholder="you@example.com" class="f-input"/>
                   <p class="field-error">Please enter a valid email address.</p>
+                </div>
+                <div data-field>
+                  <label class="f-label" for="phone">WhatsApp Number<span class="req">*</span></label>
+                  <input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" maxlength="20" class="f-input"/>
+                  <p class="field-error">Please enter a valid phone number (at least 10 digits).</p>
                 </div>
               </div>
 
               <div class="grid sm:grid-cols-2 gap-4">
-                <div data-field>
-                  <label class="f-label" for="phone">WhatsApp / Contact Number<span class="req">*</span></label>
-                  <input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210"
-                    maxlength="20" class="f-input"/>
-                  <p class="field-error">Please enter a valid phone number (at least 10 digits).</p>
-                </div>
                 <div data-field>
                   <label class="f-label" for="city">City<span class="req">*</span></label>
                   <input id="city" name="city" type="text" required maxlength="80" autocomplete="address-level2" placeholder="Hyderabad" class="f-input"/>
                   <p class="field-error">Please enter your city.</p>
                 </div>
+                <div data-field>
+                  <label class="f-label" for="organisation">College / Company <span class="opt-hint">(optional)</span></label>
+                  <input id="organisation" name="organisation" type="text" maxlength="160" autocomplete="organization" placeholder="e.g. JNTU Hyderabad" class="f-input"/>
+                </div>
               </div>
 
               <div data-field>
-                <span class="f-label" id="roleLabel">What best describes you?<span class="req">*</span></span>
+                <span class="f-label" id="roleLabel">You are a<span class="req">*</span></span>
                 <div class="opts" role="radiogroup" aria-labelledby="roleLabel">
                   <label class="opt"><input type="radio" name="role" value="Student" required/><span>Student</span></label>
                   <label class="opt"><input type="radio" name="role" value="Working Professional"/><span>Working Professional</span></label>
@@ -268,120 +266,13 @@
                   <label class="opt"><input type="radio" name="role" value="Freelancer"/><span>Freelancer</span></label>
                   <label class="opt"><input type="radio" name="role" value="Other"/><span>Other</span></label>
                 </div>
-                <div class="cond hidden mt-3" data-show-if="role" data-values="Other">
-                  <input name="roleOther" type="text" maxlength="80" placeholder="Please specify" aria-label="Please specify what describes you" class="f-input sm:max-w-sm"/>
-                </div>
                 <p class="field-error">Please choose an option.</p>
               </div>
-            </div>
-
-            <!-- ============ 2. EDUCATION / PROFESSIONAL ============ -->
-            <div role="group" class="f-section space-y-5">
-              <div class="flex items-center gap-3">
-                <span class="f-step">2</span>
-                <span class="font-display font-semibold text-ink text-[18px]">Education / Professional Details</span>
-              </div>
-
-              <p id="roleHint" class="text-[13px] text-ink/55 rounded-lg bg-cloud border border-black/5 px-3 py-2.5">
-                Choose what best describes you in Section 1 to see the questions that apply to you.
-              </p>
-
-              <div class="cond hidden" data-show-if="role" data-values="Student|Intern|Fresher / Recent Graduate|Other" data-field>
-                <label class="f-label" for="college">College / University Name</label>
-                <input id="college" name="college" type="text" maxlength="160" placeholder="e.g. JNTU Hyderabad" class="f-input"/>
-              </div>
-
-              <div class="cond hidden grid sm:grid-cols-2 gap-4" data-show-if="role" data-values="Student|Working Professional|Intern|Fresher / Recent Graduate|Freelancer|Other">
-                <div data-field>
-                  <label class="f-label" for="qualification">Course / Degree / Highest Qualification</label>
-                  <input id="qualification" name="qualification" type="text" maxlength="120" placeholder="e.g. B.Tech CSE" class="f-input"/>
-                </div>
-                <div data-field>
-                  <label class="f-label" for="year">Year of Study / Graduation Year</label>
-                  <input id="year" name="year" type="text" maxlength="40" placeholder="e.g. 3rd year / 2025" class="f-input"/>
-                </div>
-              </div>
-
-              <div class="cond hidden grid sm:grid-cols-2 gap-4" data-show-if="role" data-values="Working Professional|Intern|Freelancer|Other">
-                <div data-field>
-                  <label class="f-label" for="company">Company Name</label>
-                  <input id="company" name="company" type="text" maxlength="120" autocomplete="organization" placeholder="e.g. Infosys" class="f-input"/>
-                </div>
-                <div data-field>
-                  <label class="f-label" for="designation">Current Designation / Job Role</label>
-                  <input id="designation" name="designation" type="text" maxlength="120" autocomplete="organization-title" placeholder="e.g. Software Engineer" class="f-input"/>
-                </div>
-              </div>
-            </div>
-
-            <!-- ============ 3. TECHNICAL ============ -->
-            <div role="group" class="f-section space-y-5">
-              <div class="flex items-center gap-3">
-                <span class="f-step">3</span>
-                <span class="font-display font-semibold text-ink text-[18px]">Technical Background</span>
-              </div>
 
               <div data-field>
-                <span class="f-label">Which technologies or programming languages do you know? <span class="opt-hint">(select all that apply)</span></span>
-                <div class="opts">
-                  <label class="opt"><input type="checkbox" name="technologies" value="Python"/><span>Python</span></label>
-                  <label class="opt"><input type="checkbox" name="technologies" value="Java"/><span>Java</span></label>
-                  <label class="opt"><input type="checkbox" name="technologies" value="C / C++"/><span>C / C++</span></label>
-                  <label class="opt"><input type="checkbox" name="technologies" value="SQL"/><span>SQL</span></label>
-                  <label class="opt"><input type="checkbox" name="technologies" value="Machine Learning"/><span>Machine Learning</span></label>
-                  <label class="opt"><input type="checkbox" name="technologies" value="Deep Learning"/><span>Deep Learning</span></label>
-                  <label class="opt"><input type="checkbox" name="technologies" value="Generative AI"/><span>Generative AI</span></label>
-                  <label class="opt"><input type="checkbox" name="technologies" value="Web Development"/><span>Web Development</span></label>
-                  <label class="opt"><input type="checkbox" name="technologies" value="Other"/><span>Other</span></label>
-                </div>
-                <div class="cond hidden mt-3" data-show-if="technologies" data-values="Other">
-                  <input name="technologiesOther" type="text" maxlength="160" placeholder="Other technologies (comma separated)" aria-label="Other technologies" class="f-input"/>
-                </div>
-              </div>
-
-              <div class="grid sm:grid-cols-2 gap-5">
-                <div data-field>
-                  <span class="f-label">What is your current technical experience level?</span>
-                  <div class="opts">
-                    <label class="opt"><input type="radio" name="experience" value="Beginner"/><span>Beginner</span></label>
-                    <label class="opt"><input type="radio" name="experience" value="Intermediate"/><span>Intermediate</span></label>
-                    <label class="opt"><input type="radio" name="experience" value="Advanced"/><span>Advanced</span></label>
-                  </div>
-                </div>
-                <div data-field>
-                  <span class="f-label">Have you worked on any AI/ML projects before?</span>
-                  <div class="opts">
-                    <label class="opt"><input type="radio" name="aiProjects" value="Yes"/><span>Yes</span></label>
-                    <label class="opt"><input type="radio" name="aiProjects" value="No"/><span>No</span></label>
-                  </div>
-                </div>
-              </div>
-
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div data-field>
-                  <label class="f-label" for="github">GitHub Profile URL <span class="opt-hint">(optional)</span></label>
-                  <input id="github" name="github" type="url" maxlength="200" inputmode="url" placeholder="https://github.com/username" class="f-input" data-autoscheme/>
-                  <p class="field-error">Please enter a valid URL.</p>
-                </div>
-                <div data-field>
-                  <label class="f-label" for="linkedin">LinkedIn Profile URL <span class="opt-hint">(optional)</span></label>
-                  <input id="linkedin" name="linkedin" type="url" maxlength="200" inputmode="url" placeholder="https://linkedin.com/in/username" class="f-input" data-autoscheme/>
-                  <p class="field-error">Please enter a valid URL.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- ============ 4. PARTICIPATION ============ -->
-            <div role="group" class="f-section space-y-5">
-              <div class="flex items-center gap-3">
-                <span class="f-step">4</span>
-                <span class="font-display font-semibold text-ink text-[18px]">Hackathon Participation</span>
-              </div>
-
-              <div data-field>
-                <span class="f-label">How would you like to participate?</span>
-                <div class="opts">
-                  <label class="opt"><input type="radio" name="participation" value="Individual"/><span>Individual</span></label>
+                <span class="f-label" id="partLabel">Participating as</span>
+                <div class="opts" role="radiogroup" aria-labelledby="partLabel">
+                  <label class="opt"><input type="radio" name="participation" value="Individual" checked/><span>Individual</span></label>
                   <label class="opt"><input type="radio" name="participation" value="Team"/><span>Team</span></label>
                 </div>
               </div>
@@ -392,79 +283,26 @@
                   <input id="teamName" name="teamName" type="text" maxlength="80" placeholder="e.g. Neural Ninjas" class="f-input sm:max-w-sm"/>
                 </div>
                 <div data-field>
-                  <label class="f-label" for="teamMembers">Team Members' Names and Contact Details</label>
-                  <textarea id="teamMembers" name="teamMembers" rows="4" maxlength="1500"
-                    placeholder="One member per line — Name, email, phone&#10;e.g. Ravi Kumar, ravi@example.com, +91 90000 00000" class="f-input leading-[1.6]"></textarea>
+                  <label class="f-label" for="teamMembers">Team Members (name &amp; phone)</label>
+                  <textarea id="teamMembers" name="teamMembers" rows="3" maxlength="1500"
+                    placeholder="One per line, e.g. Ravi Kumar, +91 90000 00000" class="f-input leading-[1.6]"></textarea>
                 </div>
               </div>
 
-              <div data-field>
-                <span class="f-label">What are you most interested in building?</span>
-                <div class="opts">
-                  <label class="opt"><input type="radio" name="buildInterest" value="AI-powered applications"/><span>AI-powered applications</span></label>
-                  <label class="opt"><input type="radio" name="buildInterest" value="Machine Learning solutions"/><span>Machine Learning solutions</span></label>
-                  <label class="opt"><input type="radio" name="buildInterest" value="Generative AI applications"/><span>Generative AI applications</span></label>
-                  <label class="opt"><input type="radio" name="buildInterest" value="Automation tools"/><span>Automation tools</span></label>
-                  <label class="opt"><input type="radio" name="buildInterest" value="Data Science projects"/><span>Data Science projects</span></label>
-                  <label class="opt"><input type="radio" name="buildInterest" value="Open to exploring ideas"/><span>Open to exploring ideas</span></label>
+              <div class="space-y-3 pt-1">
+                <div data-field>
+                  <label class="consent">
+                    <input type="checkbox" name="agreeTerms" value="Yes" required/>
+                    <span class="text-[14px] text-ink/80 leading-[1.6]">I agree to participate in the 48-hour online hackathon and receive event-related updates.<span class="text-royal font-semibold">*</span></span>
+                  </label>
+                  <p class="field-error">Please confirm to complete your registration.</p>
                 </div>
-              </div>
-            </div>
-
-            <!-- ============ 5. COMMUNITY ============ -->
-            <div role="group" class="f-section space-y-5">
-              <div class="flex items-center gap-3">
-                <span class="f-step">5</span>
-                <span class="font-display font-semibold text-ink text-[18px]">SVC Community</span>
-              </div>
-
-              <div data-field>
-                <span class="f-label">How did you hear about SVC's hackathon?</span>
-                <div class="opts">
-                  <label class="opt"><input type="radio" name="heardFrom" value="Instagram"/><span>Instagram</span></label>
-                  <label class="opt"><input type="radio" name="heardFrom" value="LinkedIn"/><span>LinkedIn</span></label>
-                  <label class="opt"><input type="radio" name="heardFrom" value="WhatsApp"/><span>WhatsApp</span></label>
-                  <label class="opt"><input type="radio" name="heardFrom" value="Friends / Referrals"/><span>Friends / Referrals</span></label>
-                  <label class="opt"><input type="radio" name="heardFrom" value="College"/><span>College</span></label>
-                  <label class="opt"><input type="radio" name="heardFrom" value="Other"/><span>Other</span></label>
+                <div data-field>
+                  <label class="consent">
+                    <input type="checkbox" name="marketingConsent" value="Yes"/>
+                    <span class="text-[14px] text-ink/80 leading-[1.6]">Send me info about SVC courses, internships and future events. <span class="text-ink/40">(optional)</span></span>
+                  </label>
                 </div>
-                <div class="cond hidden mt-3" data-show-if="heardFrom" data-values="Other">
-                  <input name="heardFromOther" type="text" maxlength="120" placeholder="Please specify" aria-label="Where did you hear about the hackathon" class="f-input sm:max-w-sm"/>
-                </div>
-              </div>
-
-              <div data-field>
-                <span class="f-label">Would you be interested in SVC's upcoming programs? <span class="opt-hint">(select all that apply)</span></span>
-                <div class="opts" id="programsGroup">
-                  <label class="opt"><input type="checkbox" name="programs" value="AI/ML Training"/><span>AI/ML Training</span></label>
-                  <label class="opt"><input type="checkbox" name="programs" value="Data Science Training"/><span>Data Science Training</span></label>
-                  <label class="opt"><input type="checkbox" name="programs" value="Internship Opportunities"/><span>Internship Opportunities</span></label>
-                  <label class="opt"><input type="checkbox" name="programs" value="Placement Assistance"/><span>Placement Assistance</span></label>
-                  <label class="opt"><input type="checkbox" name="programs" value="Not Interested Currently" data-exclusive/><span>Not Interested Currently</span></label>
-                </div>
-              </div>
-            </div>
-
-            <!-- ============ 6. CONFIRMATION ============ -->
-            <div role="group" class="f-section space-y-3">
-              <div class="flex items-center gap-3">
-                <span class="f-step">6</span>
-                <span class="font-display font-semibold text-ink text-[18px]">Confirmation</span>
-              </div>
-
-              <div data-field>
-                <label class="consent">
-                  <input type="checkbox" name="agreeTerms" value="Yes" required/>
-                  <span class="text-[14px] text-ink/80 leading-[1.6]">I agree to participate in the 48-hour online hackathon and receive event-related updates.<span class="text-royal font-semibold">*</span></span>
-                </label>
-                <p class="field-error">Please confirm to complete your registration.</p>
-              </div>
-
-              <div data-field>
-                <label class="consent">
-                  <input type="checkbox" name="marketingConsent" value="Yes"/>
-                  <span class="text-[14px] text-ink/80 leading-[1.6]">I consent to receiving information about SVC courses, internships and future events. <span class="text-ink/40">(optional)</span></span>
-                </label>
               </div>
             </div>
 

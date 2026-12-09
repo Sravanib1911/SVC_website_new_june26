@@ -116,9 +116,11 @@
 
       var fd = new FormData(form);
       function val(name) { return (fd.get(name) || '').toString().trim(); }
-      function withOther(list, otherText) {
-        return list.map(function (v) { return v === 'Other' && otherText ? 'Other: ' + otherText : v; });
-      }
+
+      // One "College / Company" box → the sheet's College or Company column
+      var role = val('role');
+      var org = val('organisation');
+      var isStudentLike = ['Student', 'Intern', 'Fresher / Recent Graduate'].indexOf(role) > -1;
 
       var payload = {
         source: 'hackathon',
@@ -127,23 +129,12 @@
         email: val('email'),
         phone: val('phone'),
         city: val('city'),
-        role: withOther([val('role')], val('roleOther'))[0],
-        college: val('college'),
-        qualification: val('qualification'),
-        year: val('year'),
-        company: val('company'),
-        designation: val('designation'),
-        technologies: withOther(fd.getAll('technologies'), val('technologiesOther')),
-        experience: val('experience'),
-        aiProjects: val('aiProjects'),
-        github: val('github'),
-        linkedin: val('linkedin'),
+        role: role,
+        college: isStudentLike ? org : '',
+        company: isStudentLike ? '' : org,
         participation: val('participation'),
         teamName: val('teamName'),
         teamMembers: val('teamMembers'),
-        buildInterest: val('buildInterest'),
-        heardFrom: withOther([val('heardFrom')], val('heardFromOther'))[0],
-        programs: fd.getAll('programs'),
         agreeTerms: val('agreeTerms') === 'Yes' ? 'Yes' : 'No',
         marketingConsent: val('marketingConsent') === 'Yes' ? 'Yes' : 'No',
       };
@@ -154,16 +145,39 @@
         submitBtn.textContent = 'Submitting...';
       }
 
-      fetch('/api/hackathon', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-        .then(function (res) {
-          return res.json().catch(function () { return {}; }).then(function (data) {
-            if (!res.ok) throw new Error(data.error || 'Registration failed. Please try again.');
-            return data;
-          });
+      var NETWORK_MSG = 'Connection problem: we could not reach our server. Please check your internet and tap Submit again. ' +
+        'If you opened this link inside WhatsApp or Instagram, open it in Chrome or Safari instead.';
+
+      // One request with a 30 s timeout. Server replies (even errors) resolve; dropped connections reject with .network
+      function send() {
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 30000) : null;
+        return fetch('/api/hackathon', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: ctrl ? ctrl.signal : undefined,
+        })
+          .catch(function () {
+            var err = new Error(NETWORK_MSG);
+            err.network = true;
+            throw err;
+          })
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (data) {
+              if (!res.ok) throw new Error(data.error || 'Registration failed. Please try again.');
+              return data;
+            });
+          })
+          .finally(function () { if (timer) clearTimeout(timer); });
+      }
+
+      // Mobile connections (esp. in-app browsers) sometimes drop: retry once automatically
+      send()
+        .catch(function (err) {
+          if (!err.network) throw err;
+          if (submitBtn) submitBtn.textContent = 'Retrying...';
+          return new Promise(function (r) { setTimeout(r, 1500); }).then(send);
         })
         .then(function () {
           form.reset();

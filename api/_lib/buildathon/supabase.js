@@ -17,9 +17,13 @@ export function supabaseUrl() {
   return env().url;
 }
 
+// Works with both the legacy JWT service_role key and the newer sb_secret_ keys.
+// New-style keys go only in `apikey`: the gateway rejects them as a Bearer token.
 function headers(extra) {
   const { key } = env();
-  return { apikey: key, Authorization: `Bearer ${key}`, ...extra };
+  const h = { apikey: key };
+  if (key.startsWith('eyJ')) h.Authorization = `Bearer ${key}`;
+  return { ...h, ...extra };
 }
 
 async function parse(res) {

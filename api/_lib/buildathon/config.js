@@ -3,8 +3,6 @@
  * Files under api/_lib are helpers, not Vercel functions (underscore prefix).
  */
 
-export const BUCKET = 'buildathon-submissions';
-
 export const PROBLEM_STATEMENTS = [
   {
     id: 'PS01',
@@ -39,7 +37,7 @@ const MB = 1024 * 1024;
 /**
  * Accepted file types. `mime` is what the browser is told to send (normalised
  * by extension, so Windows' odd ZIP types don't matter); `magic` is checked
- * against the first bytes of the stored file.
+ * against the first bytes of the file (in the Apps Script, on the first chunk).
  */
 export const TYPES = {
   pdf:  { mime: 'application/pdf', magic: 'pdf' },
@@ -59,13 +57,8 @@ export const FILE_RULES = {
   supporting:    { label: 'Additional Supporting Documents', exts: ['pdf', 'docx', 'pptx', 'png', 'jpg', 'jpeg'], maxBytes: 10 * MB, maxFiles: 5, required: false },
 };
 
-export const STATUSES = ['submitted', 'under_review', 'shortlisted', 'rejected'];
-
-/** How long a signed upload session stays valid. */
-export const UPLOAD_SESSION_MINUTES = 120;
-
-/** Admin session length. */
-export const ADMIN_SESSION_HOURS = 8;
+/** Upload chunk size (must be a multiple of 256 KB for Google Drive; base64 keeps it under Vercel's 4.5 MB body limit). */
+export const CHUNK_SIZE = 10 * 256 * 1024;
 
 /** Public view of the rules, sent to the browser. */
 export function publicFileRules() {

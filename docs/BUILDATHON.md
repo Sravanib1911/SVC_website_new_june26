@@ -1,40 +1,31 @@
 # SVC Buildathon 2026 — Project Submission Portal
 
-Teams submit their project at **`/buildathon.html`**. SVC reviews submissions at **`/buildathon-admin.html`**.
-
-The website itself is static HTML with Vercel serverless functions. The portal adds:
+Teams submit their project at **`/buildathon.html`**. Nobody logs in. Each submission becomes a row in a **Google Sheet**. Its files go into a folder for that team in **Google Drive**, in the account that sets up the script.
 
 | Piece | File(s) |
 |-------|---------|
 | Submission page | `buildathon.html`, `assets/buildathon.js`, `assets/buildathon.css` |
-| Admin dashboard | `buildathon-admin.html`, `assets/buildathon-admin.js` |
-| Public API | `api/buildathon.js` |
-| Admin API | `api/buildathon-admin.js` |
-| Shared server code | `api/_lib/buildathon/*` (not deployed as functions) |
-| Database + storage setup | `supabase/buildathon.sql` |
-
-Only two new serverless functions are added, so the Vercel Hobby limit of 12 functions is not at risk.
+| Website API (Vercel) | `api/buildathon.js`, plus helpers in `api/_lib/buildathon/`, which are not deployed as separate functions |
+| Sheet + Drive backend | `google-apps-script/buildathon.gs` |
 
 ## How it works
 
 ```
-Browser ──POST /api/buildathon?action=start────────▶ Vercel: validate form + file list,
-                                                     check Team ID not already used,
-        ◀── one signed upload URL per file ───────── record an upload session
-Browser ──PUT file ─────────────────────────────────▶ Supabase Storage (private bucket)
-        (directly, with progress, no 4.5 MB Vercel limit)
-Browser ──POST /api/buildathon?action=finalize─────▶ Vercel: check every file exists, is within
-                                                     its size limit and really is a PDF/ZIP/PNG…
-        ◀── reference ID (BA26-XXXX-XXXX) ────────── (magic bytes), then save the record
+Browser ──start──▶ /api/buildathon ──▶ Apps Script: check Team ID is new, open a Drive upload per file
+Browser ──file pieces (2.5 MB each)──▶ /api/buildathon ──▶ Apps Script ──▶ Google Drive
+          (resumes after a dropped connection; first piece checked: is it really a PDF/ZIP/PNG…)
+Browser ──finalize──▶ /api/buildathon ──▶ Apps Script: move files into the team folder,
+                                          add the Sheet row, return reference ID BA26-XXXX-XXXX
 ```
 
-- **Database:** Supabase Postgres. Four tables: `buildathon_submissions`, `buildathon_upload_sessions`, `buildathon_settings` (one row) and `buildathon_admins` (allow-list).
-- **Files:** a private Supabase Storage bucket `buildathon-submissions` with a 50 MB per-file cap. Files are stored at `TEAM-ID/<upload-id>/<kind>-<n>-<sanitised-name>`.
-- **Only the server talks to Supabase.** It uses the service-role key, which stays in Vercel environment variables and is never sent to the browser. RLS is on for every table with no policies, and `anon`/`authenticated` have no grants, so the public Supabase API cannot read or write anything.
-- **Admins** sign in with a Supabase Auth email + password. The email must also be in `buildathon_admins`. The API then sets an 8-hour, signed, `HttpOnly; Secure; SameSite=Strict` cookie that is scoped to `/api/buildathon-admin`. Every admin request re-checks the allow-list, so removing an email revokes access immediately.
-- **File access for admins** uses signed URLs that expire after 10 minutes.
+- Files are sent in 2.5 MB pieces. A 50 MB ZIP therefore works despite Vercel's 4.5 MB request limit, and a dropped connection resumes instead of starting again.
+- The script's URL and secret token exist only in Vercel environment variables, never in the page. The script rejects any call without the token.
+- The website checks every field and every file's type, size and count. The script checks each file's real content. For example, a `.exe` renamed to `.zip` is rejected and never saved.
+- **One submission per Team ID.** The check ignores case and spaces. A team that submits twice is told to use **Update existing submission**.
+- **Updates.** A team needs its Team ID, reference ID **and** team leader email to change its submission, so one team can't see or edit another's. New files replace old ones of the same type. Old files are not deleted: they move to a `Previous versions` folder inside the team folder. Status and Notes that you set in the Sheet are kept.
+- Text that looks like a spreadsheet formula, for example a value starting with `=`, is stored as plain text.
 
-### Rules the server enforces
+### File rules
 
 | File | Types | Max size | Count | Required |
 |------|-------|---------|-------|----------|
@@ -44,87 +35,59 @@ Browser ──POST /api/buildathon?action=finalize─────▶ Vercel: che
 | Architecture diagram | PNG, JPG, PDF | 10 MB | 1 | |
 | Supporting documents | PDF, DOCX, PPTX, PNG, JPG | 10 MB each | up to 5 | |
 
-These are set in `api/_lib/buildathon/config.js`, and the page reads them from the API. Change them in that one place. The bucket's own 50 MB cap and MIME list in the SQL are a second line of defence.
+The rules are set in `api/_lib/buildathon/config.js`. The page reads them from there, so edit them only in that file.
 
-Other server checks:
-- Required fields, email, phone with 10–15 digits, a GitHub URL that points at a repository, and a focus area that belongs to the chosen problem statement.
-- File extension, size and count. After upload, the real size and file signature are checked, so a `.exe` renamed to `.zip` is rejected and deleted.
-- Filenames are sanitised. The original name is kept only for display.
-- **One submission per Team ID.** The ID is matched without regard to case or spaces and is backed by a unique index. A second attempt gets a clear message that points the team to the update option.
-- **Updates.** A team needs its Team ID, reference ID **and** team leader email to load or change a submission, so one team cannot see or edit another's. New files replace old ones of the same kind, and replaced files are deleted. Required files cannot be removed.
-- The open/closed switch, deadline and "allow updates" switch are checked on every request. The deadline is judged by when the team *started* submitting, so a large upload in progress at the deadline is not lost.
-- Upload sessions expire after 120 minutes, can be used only once and are tied to their team.
+## One-time setup (about 10 minutes)
 
-## One-time setup
+Do this while signed in to the Google account whose Drive should hold the files.
 
-### 1. Supabase project
+1. **Create the Sheet.** Go to [sheets.new](https://sheets.new) and name it **SVC Buildathon 2026 Submissions**.
+2. **Add the script.** Open Extensions → Apps Script and delete the sample code. Paste the whole of [`google-apps-script/buildathon.gs`](../google-apps-script/buildathon.gs), then click 💾 **Save**.
+3. **Turn on the Drive API.** In the Apps Script editor's left sidebar, click **Services ➕**, choose **Drive API**, then **Add**.
+4. **Run setup.**
+   - Choose **setup** in the function dropdown at the top and click **▶ Run**.
+   - When asked, review permissions, choose your account, click **Advanced → Go to … (unsafe)**, then **Allow**. "Unsafe" only means Google hasn't reviewed your own private script.
+   - The **Execution log** should show `✅ Setup complete. Upload test passed.`, the Drive folder link and a **BUILDATHON_SCRIPT_TOKEN**. Copy the token.
+   - The Sheet now has a **Submissions** tab and a **Settings** tab. Your Drive has a folder **SVC Buildathon 2026 Submissions**.
+5. **Deploy.**
+   - Click **Deploy → New deployment**, then the ⚙️ next to "Select type", then **Web app**.
+   - Set **Execute as: Me** and **Who has access: Anyone**.
+   - Click **Deploy** and copy the **Web app URL**. It ends in `/exec`.
+6. **Vercel.** Open project **svc-website-new-june26 → Settings → Environment Variables**. Add the two variables below for Production and Preview, then **Redeploy**:
 
-Use an existing Supabase project or create a new one at [supabase.com](https://supabase.com).
+   | Name | Value |
+   |------|-------|
+   | `BUILDATHON_SCRIPT_URL` | the `/exec` URL from step 5 |
+   | `BUILDATHON_SCRIPT_TOKEN` | the token from step 4. Mark it **Sensitive**. |
 
-> **Storage size.** The Free plan allows 1 GB of storage in total. One ZIP can be up to 50 MB, so 1 GB holds roughly 20–40 full submissions. For more teams, use the Pro plan (100 GB), or lower `maxBytes` for `project_zip` in `config.js` and in the bucket's `file_size_limit`.
+If you change the script later, go to **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**. That keeps the same URL, so Vercel needs no change.
 
-### 2. Create the tables and bucket
+## Running the event, all in the Sheet
 
-Supabase dashboard → **SQL Editor** → New query → paste the whole of [`supabase/buildathon.sql`](../supabase/buildathon.sql) → **Run**.
-The script is safe to run again.
+- **Submissions tab:** one row per team. It holds every field, a link to the team's Drive folder and a link to each file. The **Status** column has a dropdown (Submitted, Under Review, Shortlisted, Rejected), and **Notes** is for your team. Use Data → Create a filter to filter by problem statement or status, and File → Download to export to Excel or CSV.
+  Don't rename columns, reorder them, or edit the hidden `_files` column. The update feature relies on them.
+- **Settings tab:**
+  - **Accept submissions:** untick it to close the portal immediately.
+  - **Deadline:** a date and time in the Sheet's time zone (File → Settings). Leave it empty for no deadline.
+  - **Allow updates:** whether teams can edit their submission.
 
-### 3. Create an admin
+  The website reads these settings on every page load.
+- **Drive:** `SVC Buildathon 2026 Submissions / <TEAM-ID> — <Team name>/`. The `_Incoming uploads (in progress)` folder only holds uploads that were never finished. You can clear it after the event.
 
-1. Supabase → **Authentication → Users → Add user → Create new user**. Enter the admin's email and a strong password, and tick *Auto Confirm User*.
-2. SQL Editor:
-   ```sql
-   insert into public.buildathon_admins (email) values ('admin@svctechai.com');
-   ```
-   Repeat for each admin. To revoke access, `delete from public.buildathon_admins where email = '…';`.
+## Testing checklist (after setup)
 
-Being in Supabase Auth is not enough. The email must also be in `buildathon_admins`.
-
-### 4. Vercel environment variables
-
-Vercel → project **svc-website-new-june26** → Settings → Environment Variables. Add these for **Production** and **Preview**:
-
-| Name | Value | Where to find it |
-|------|-------|------------------|
-| `SUPABASE_URL` | `https://<ref>.supabase.co` | Supabase → Project Settings → API (Data API) |
-| `SUPABASE_SERVICE_ROLE_KEY` | the `service_role` secret key | Supabase → Project Settings → API Keys. **Mark it Sensitive. Never put it in HTML/JS.** |
-| `BUILDATHON_SESSION_SECRET` | a random string of 32+ characters | generate one: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
-
-Then **Redeploy** the latest deployment so the functions pick up the variables.
-
-Until these are set, the public page shows "The submission portal is not available yet" and the rest of the site is unaffected.
-
-### 5. Open the portal
-
-Sign in at `/buildathon-admin.html` → **Settings**. Set the deadline, which uses your local time zone and is stored in UTC, and keep *Accept submissions* on.
-
-## Running the event
-
-- **Dashboard:** totals, counts for each problem statement and status, and a newest-first table. Search by Team ID or name, and filter by problem statement or status.
-- **View** opens the full submission: team, project and links (GitHub / live / demo). Each file has a **Preview** link (PDF and images) or a **Download** link, and **Download all files** gets them all at once. You can also set a status (Submitted, Under Review, Shortlisted, Rejected) and private notes.
-- **Export CSV** downloads every submission and opens directly in Excel (UTF-8 with BOM). Cells that look like spreadsheet formulas are neutralised.
-- **Settings:** close submissions instantly, change the deadline, and turn updates on or off. The public page updates on the next load.
-
-## Testing
-
-### Before launch, on a Vercel preview or production
-
-1. Submit a test team, e.g. Team ID `TEST-01`, with a small PDF and ZIP → you should get a `BA26-…` reference.
-2. Submit `TEST-01` again → you should get the "already submitted" message and the *Update existing submission* link.
-3. Update it with the reference ID and email, replacing the PDF → the dashboard should show "updated 1×".
-4. Rename a `.txt` file to `.zip` and submit it as a new team → it should be rejected.
-5. In the dashboard: open the submission, preview the PDF, download the ZIP, change the status and export the CSV.
-6. Turn *Accept submissions* off → the public page should say "closed". Turn it back on.
-7. Delete the test rows. In SQL: `delete from public.buildathon_submissions where team_id like 'TEST-%';`. Delete the matching folders in Storage → `buildathon-submissions`.
-
-### What was tested during development
-
-The flows were run end to end against a local mock of the Supabase REST, Storage and Auth APIs, and all 57 checks passed. They covered validation errors, size, type and count limits, the happy path, duplicate Team IDs (case and spaces ignored), fake-ZIP rejection with clean-up, upload-session hijack, the lookup/update flow (wrong reference or email gives 403, file replacement and removal, required files kept), the closed portal, the deadline and disabled updates, and admin security: no cookie, wrong password, a valid user who is not on the allow-list, missing CSRF header, tampered cookie. They also covered admin list, detail, signed download, status, settings, CSV export (BOM and formula neutralisation) and logout, plus the UI on desktop and a 375 px phone.
+1. Open `/buildathon.html`. The status pill should say **Submissions are open**.
+2. Submit a test team, e.g. Team ID `TEST-01`, with a small PDF and ZIP. You should get a `BA26-…` reference, a new row in the Sheet, and a folder in Drive.
+3. Submit `TEST-01` again. You should get the "already submitted" message.
+4. Click **Update a submission** and enter the Team ID, reference ID and email. Change the title and replace the PDF. The row should update, with Update Count = 1, and the old PDF should be in `Previous versions`.
+5. Untick **Accept submissions** in the Settings tab and reload the page. It should say closed. Tick it again.
+6. Delete the test row and its Drive folder.
 
 ## Troubleshooting
 
-| Symptom | Cause |
-|---------|-------|
-| Page says "portal is not available yet" | Environment variables missing, or no redeploy after adding them (API returns 503) |
-| Admin login says "not authorised" | Email not in `buildathon_admins`, or wrong password |
-| Upload fails with 4xx | File larger than the bucket limit or a type the bucket does not allow. Check the bucket settings match the SQL |
-| "Upload session expired" | The team took over 2 hours between starting and finishing. They can submit again |
+| Symptom | Fix |
+|---------|-----|
+| Page says "portal is not available yet" | `BUILDATHON_SCRIPT_URL` / `BUILDATHON_SCRIPT_TOKEN` missing or wrong, or you didn't redeploy after adding them |
+| setup fails with "Drive API has not been used" or similar | Do step 3 (add the Drive API service), then run setup again |
+| Submissions fail after you edited the script | Deploy a **new version** under Manage deployments, as described above |
+| A big ZIP is slow | It uploads in pieces of about 2.5 MB. Allow about 1–2 minutes for 50 MB on a normal connection |

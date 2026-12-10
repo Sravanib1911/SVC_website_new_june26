@@ -1,8 +1,7 @@
 /**
  * Server-side validation for Buildathon submissions.
  */
-import crypto from 'node:crypto';
-import { FILE_RULES, PROBLEM_STATEMENTS, TYPES } from './config.js';
+import { FILE_RULES, PROBLEM_STATEMENTS } from './config.js';
 
 export class ValidationError extends Error {
   constructor(message, fields) {
@@ -129,29 +128,6 @@ export function validateFileList(files, mode, keptKinds = []) {
     }
   }
   return counts;
-}
-
-/** Compare the stored file's first bytes with what its extension claims. */
-export function magicMatches(buf, ext) {
-  const t = TYPES[ext];
-  if (!t || !buf || buf.length < 4) return false;
-  const b = buf;
-  switch (t.magic) {
-    case 'pdf': return b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46;               // %PDF
-    case 'zip': return b[0] === 0x50 && b[1] === 0x4b && (b[2] === 0x03 || b[2] === 0x05) && (b[3] === 0x04 || b[3] === 0x06); // PK..
-    case 'png': return b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47;
-    case 'jpg': return b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
-    default: return false;
-  }
-}
-
-/** Unguessable reference ID, e.g. BA26-7KQ3-M9XD (40 bits of randomness). */
-export function newReferenceId() {
-  const alphabet = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // no 0/1/I/L/O
-  const bytes = crypto.randomBytes(8);
-  let s = '';
-  for (let i = 0; i < 8; i++) s += alphabet[bytes[i] % alphabet.length];
-  return `BA26-${s.slice(0, 4)}-${s.slice(4)}`;
 }
 
 export function normalizeReferenceId(v) {

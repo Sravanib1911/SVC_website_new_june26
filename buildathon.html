@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buildathon 2026 Project Submission — SVC Tech AI Solutions Private Limited</title>
+  <meta name="description" content="SVC Buildathon 2026: submit your project. Share your implementation, GitHub repository, demo and documentation, and let your innovation speak." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { display: ['Sora','Montserrat','system-ui','sans-serif'], sans: ['Inter','system-ui','sans-serif'] },
+        colors: { ink:'#0A1430', navy:'#0B3291', royal:'#1D4EA2', ocean:'#4196A2', mint:'#43E3C2', sky:'#71D6FC', mist:'#D4C2F2', cloud:'#F5F7FB' },
+        boxShadow: {
+          'soft':'0 1px 2px rgba(11,50,145,.06), 0 8px 24px rgba(11,50,145,.08)',
+          'lift':'0 4px 12px rgba(11,50,145,.08), 0 24px 48px -12px rgba(29,78,162,.18)',
+        },
+        letterSpacing: { tightest: '-0.035em' }
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/buildathon.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/buildathon.js" defer></script>
+</head>
+
+<body class="min-h-screen">
+
+  <!-- NAV -->
+  <header class="fixed top-0 inset-x-0 z-50 nav-blur bg-white/70 border-b border-black/5">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <img src="band_assets/logo-icon.png" alt="SVC Tech AI Solutions" class="h-8 w-auto object-contain"/>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-[15px] text-ink tracking-tight">SVC Tech AI</div>
+          <div class="text-[10px] uppercase tracking-[0.18em] text-ink/55">Solutions Pvt. Ltd.</div>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-9 text-[14px] font-medium text-ink/75">
+        <a href="apps.html"      class="hover:text-ink transition-colors">Apps</a>
+        <a href="services.html"  class="hover:text-ink transition-colors">Services</a>
+        <a href="education.html" class="hover:text-ink transition-colors">Education</a>
+        <a href="about.html"     class="hover:text-ink transition-colors">About</a>
+        <a href="hackathon.html" class="hover:text-ink transition-colors">Hackathon</a>
+        <a href="buildathon.html" class="nav-active">Buildathon</a>
+        <a href="contact.html"   class="hover:text-ink transition-colors">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="#submit" class="btn btn-primary text-sm px-4 py-2 rounded-lg">
+          Submit project
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-black/10 text-ink/80 hover:bg-black/5 transition-colors">
+          <svg id="navIconOpen" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg id="navIconClose" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileNav" class="lg:hidden hidden border-t border-black/5 bg-white/95 nav-blur">
+      <div class="max-w-7xl mx-auto px-5 py-3 flex flex-col text-[15px] font-medium text-ink/80">
+        <a href="apps.html"       class="py-3 border-b border-black/5 hover:text-ink transition-colors">Apps</a>
+        <a href="services.html"   class="py-3 border-b border-black/5 hover:text-ink transition-colors">Services</a>
+        <a href="education.html"  class="py-3 border-b border-black/5 hover:text-ink transition-colors">Education</a>
+        <a href="about.html"      class="py-3 border-b border-black/5 hover:text-ink transition-colors">About</a>
+        <a href="hackathon.html"  class="py-3 border-b border-black/5 hover:text-ink transition-colors">Hackathon</a>
+        <a href="buildathon.html" class="py-3 border-b border-black/5 text-navy">Buildathon</a>
+        <a href="contact.html"    class="py-3 border-b border-black/5 hover:text-ink transition-colors">Contact</a>
+        <a href="#submit"         class="btn btn-primary justify-center mt-4 mb-1 px-5 py-3 rounded-xl">Submit Your Project</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative pt-32 pb-14 lg:pt-40 lg:pb-20 page-hero overflow-hidden">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="absolute inset-0 light-grid pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="chip"><span class="w-1.5 h-1.5 rounded-full bg-mint pulse-dot"></span> SVC BUILDATHON 2026</span>
+        <h1 class="mt-5 font-display font-bold text-[42px] sm:text-[56px] lg:text-[68px] leading-[1.02] tracking-tightest text-ink">
+          Submit Your <span class="text-gradient">Innovation.</span>
+        </h1>
+        <p class="mt-5 max-w-2xl text-[17px] leading-[1.7] text-ink/65">
+          Your idea deserves to be showcased. Submit your project, share your implementation and let your innovation speak.
+        </p>
+        <div id="portalStatus" class="mt-6 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 px-3.5 py-2 text-[13px] font-medium text-ink/70" aria-live="polite">
+          <span class="w-2 h-2 rounded-full bg-ink/20"></span> Checking submission status…
+        </div>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#submit" class="btn btn-primary px-5 py-3 rounded-xl">Submit Your Project
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#submit" data-open-update class="btn btn-outline px-5 py-3 rounded-xl">Update a submission</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM STATEMENTS -->
+  <section class="py-16 lg:py-20 bg-white" aria-labelledby="psHeading">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="chip">Official challenges</span>
+        <h2 id="psHeading" class="mt-4 font-display font-bold text-[28px] sm:text-[36px] leading-[1.1] tracking-tightest text-ink">Problem statements</h2>
+        <p class="mt-3 text-[15px] leading-[1.7] text-ink/60">Pick one primary problem statement and give your project its own title. The areas are starting points; you can explore one or combine several.</p>
+      </div>
+      <div class="mt-10 grid md:grid-cols-2 gap-6">
+        <article class="ps-card">
+          <div class="ps-num">Problem Statement 01</div>
+          <h3 class="mt-2 font-display font-semibold text-[20px] leading-snug text-ink">AI-Powered Education &amp; Career Intelligence Platform</h3>
+          <ul class="mt-5 grid sm:grid-cols-2 gap-2.5 text-[14px] text-ink/75">
+            <li class="ps-area">AI Admission Assistant</li>
+            <li class="ps-area">Smart Student Management</li>
+            <li class="ps-area">Student Performance Prediction</li>
+            <li class="ps-area">AI Resume Analyzer</li>
+            <li class="ps-area">Career Recommendation Engine</li>
+            <li class="ps-area">Personalized Learning Path Generator</li>
+            <li class="ps-area">AI Interview Preparation Assistant</li>
+          </ul>
+        </article>
+        <article class="ps-card">
+          <div class="ps-num">Problem Statement 02</div>
+          <h3 class="mt-2 font-display font-semibold text-[20px] leading-snug text-ink">AI-Powered Business Growth &amp; Marketing Automation Platform</h3>
+          <ul class="mt-5 grid sm:grid-cols-2 gap-2.5 text-[14px] text-ink/75">
+            <li class="ps-area">Intelligent Lead Management</li>
+            <li class="ps-area">AI Lead Scoring</li>
+            <li class="ps-area">Automated Follow-up Assistant</li>
+            <li class="ps-area">AI Content Marketing Assistant</li>
+            <li class="ps-area">Social Media Content Planner</li>
+            <li class="ps-area">AI Marketing Campaign Generator</li>
+            <li class="ps-area">Business Analytics Dashboard</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCUMENTATION CHECKLIST -->
+  <section class="py-16 lg:py-20 bg-cloud" aria-labelledby="docHeading">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5">
+        <span class="chip">Documentation</span>
+        <h2 id="docHeading" class="mt-4 font-display font-bold text-[28px] sm:text-[36px] leading-[1.1] tracking-tightest text-ink">What your documentation must cover</h2>
+        <p class="mt-3 text-[15px] leading-[1.7] text-ink/60">Upload one PDF or DOCX (max 10 MB) that walks the jury through your project. Make sure it includes each of these sections.</p>
+      </div>
+      <ol class="lg:col-span-7 grid sm:grid-cols-2 gap-3 doc-list">
+        <li>Project Overview</li>
+        <li>Problem Statement</li>
+        <li>Proposed Solution</li>
+        <li>System Architecture</li>
+        <li>Technologies and Tools Used</li>
+        <li>Implementation Methodology</li>
+        <li>AI/ML Model Details</li>
+        <li>Dataset Information</li>
+        <li>API Integrations</li>
+        <li>Screenshots of the Application</li>
+        <li>Challenges Faced</li>
+        <li>Future Enhancements</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SUBMISSION -->
+  <section id="submit" class="py-16 lg:py-24 bg-white scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-8">
+        <div class="relative">
+          <div class="absolute -inset-6 rounded-[28px] bg-gradient-to-br from-sky/20 via-mint/10 to-royal/10 blur-2xl"></div>
+          <div class="relative rounded-2xl bg-white border border-black/5 shadow-lift p-5 sm:p-7 lg:p-9">
+
+            <!-- Closed notice -->
+            <div id="closedBox" class="hidden rounded-xl border border-amber-200 bg-amber-50 text-amber-900 p-4 text-[14px] leading-[1.6]" role="status"></div>
+
+            <!-- Mode tabs -->
+            <div id="modeTabs" class="mode-tabs" role="tablist" aria-label="Submission type">
+              <button type="button" role="tab" aria-selected="true" data-mode="new" class="mode-tab is-active">New submission</button>
+              <button type="button" role="tab" aria-selected="false" data-mode="update" class="mode-tab">Update <span class="hidden sm:inline">existing </span>submission</button>
+            </div>
+
+            <!-- Update lookup -->
+            <form id="lookupForm" class="hidden mt-6 space-y-4" novalidate>
+              <p class="text-[14px] text-ink/60 leading-[1.6]">Enter the details from your confirmation to load your submission. You can then edit it and replace any files.</p>
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div data-field="teamId">
+                  <label class="f-label" for="luTeamId">Team ID<span class="req">*</span></label>
+                  <input id="luTeamId" name="teamId" class="f-input uppercase" autocomplete="off" maxlength="30" required/>
+                </div>
+                <div data-field="referenceId">
+                  <label class="f-label" for="luRef">Reference ID<span class="req">*</span></label>
+                  <input id="luRef" name="referenceId" class="f-input uppercase" placeholder="BA26-XXXX-XXXX" autocomplete="off" maxlength="20" required/>
+                </div>
+                <div data-field="email">
+                  <label class="f-label" for="luEmail">Team leader email<span class="req">*</span></label>
+                  <input id="luEmail" name="email" type="email" class="f-input" autocomplete="email" required/>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="submit" class="btn btn-primary px-5 py-3 rounded-xl" id="lookupBtn">Load my submission</button>
+                <span class="text-[13px] text-ink/50">Lost your reference ID? Email <a class="text-royal font-semibold" href="mailto:contact@svctechai.com?subject=Buildathon%202026%20reference%20ID">contact@svctechai.com</a> from the team leader's email.</span>
+              </div>
+              <div id="lookupError" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-800 p-3 text-[14px]" role="alert"></div>
+            </form>
+
+            <!-- Wizard -->
+            <form id="subForm" class="mt-6" novalidate>
+              <div id="updateBanner" class="hidden mb-6 rounded-xl bg-royal/5 border border-royal/20 text-ink p-4 text-[14px] leading-[1.6]"></div>
+
+              <!-- Progress -->
+              <ol class="stepper" id="stepper" aria-label="Submission progress">
+                <li data-step-dot="1" class="is-current"><span>1</span><em>Team</em></li>
+                <li data-step-dot="2"><span>2</span><em>Project</em></li>
+                <li data-step-dot="3"><span>3</span><em>Links</em></li>
+                <li data-step-dot="4"><span>4</span><em>Files</em></li>
+                <li data-step-dot="5"><span>5</span><em>Review</em></li>
+              </ol>
+
+              <!-- STEP 1: TEAM -->
+              <fieldset class="step" data-step="1">
+                <legend class="step-title">Team information</legend>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div data-field="teamId">
+                    <label class="f-label" for="teamId">Team ID<span class="req">*</span></label>
+                    <input id="teamId" name="teamId" class="f-input uppercase" maxlength="30" autocomplete="off" placeholder="e.g. SVC-BA-042" required/>
+                    <p class="f-hint">Use the Team ID SVC shared with your team. One submission per Team ID.</p>
+                  </div>
+                  <div data-field="teamName">
+                    <label class="f-label" for="teamName">Team Name<span class="req">*</span></label>
+                    <input id="teamName" name="teamName" class="f-input" maxlength="120" required/>
+                  </div>
+                  <div data-field="leaderName">
+                    <label class="f-label" for="leaderName">Team Leader Name<span class="req">*</span></label>
+                    <input id="leaderName" name="leaderName" class="f-input" maxlength="120" autocomplete="name" required/>
+                  </div>
+                  <div data-field="leaderEmail">
+                    <label class="f-label" for="leaderEmail">Team Leader Email<span class="req">*</span></label>
+                    <input id="leaderEmail" name="leaderEmail" type="email" class="f-input" maxlength="160" autocomplete="email" inputmode="email" required/>
+                  </div>
+                  <div data-field="leaderPhone">
+                    <label class="f-label" for="leaderPhone">Team Leader Phone Number<span class="req">*</span></label>
+                    <input id="leaderPhone" name="leaderPhone" type="tel" class="f-input" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" required/>
+                  </div>
+                  <div data-field="organization">
+                    <label class="f-label" for="organization">College / Organization Name</label>
+                    <input id="organization" name="organization" class="f-input" maxlength="160" autocomplete="organization"/>
+                  </div>
+                  <div data-field="memberCount">
+                    <label class="f-label" for="memberCount">Number of Team Members</label>
+                    <select id="memberCount" name="memberCount" class="f-input">
+                      <option value="">Select</option>
+                      <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                      <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+                    </select>
+                  </div>
+                  <div class="sm:col-span-2" data-field="members">
+                    <label class="f-label" for="members">Team Members' Names</label>
+                    <textarea id="members" name="members" rows="3" class="f-input" maxlength="2000" placeholder="One name per line"></textarea>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- STEP 2: PROJECT -->
+              <fieldset class="step hidden" data-step="2">
+                <legend class="step-title">Project information</legend>
+                <div data-field="problemStatement">
+                  <span class="f-label">Selected Problem Statement<span class="req">*</span></span>
+                  <div class="mt-2 grid sm:grid-cols-2 gap-3" role="radiogroup">
+                    <label class="ps-pick"><input type="radio" name="problemStatement" value="PS01" required/>
+                      <span><b>Problem Statement 01</b>AI-Powered Education &amp; Career Intelligence Platform</span></label>
+                    <label class="ps-pick"><input type="radio" name="problemStatement" value="PS02"/>
+                      <span><b>Problem Statement 02</b>AI-Powered Business Growth &amp; Marketing Automation Platform</span></label>
+                  </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4 mt-5">
+                  <div data-field="focusArea">
+                    <label class="f-label" for="focusArea">Primary focus area <span class="opt-hint">(optional)</span></label>
+                    <select id="focusArea" name="focusArea" class="f-input" disabled><option value="">Choose a problem statement first</option></select>
+                  </div>
+                  <div data-field="projectTitle">
+                    <label class="f-label" for="projectTitle">Project Title<span class="req">*</span></label>
+                    <input id="projectTitle" name="projectTitle" class="f-input" maxlength="160" required/>
+                  </div>
+                  <div class="sm:col-span-2" data-field="description">
+                    <label class="f-label" for="description">Project Description<span class="req">*</span></label>
+                    <textarea id="description" name="description" rows="5" class="f-input" maxlength="5000" required placeholder="What does your project do, who is it for, and how does AI help?"></textarea>
+                    <p class="f-hint"><span id="descCount">0</span> / 5000 characters (minimum 30)</p>
+                  </div>
+                  <div data-field="technologies">
+                    <label class="f-label" for="technologies">Technologies Used</label>
+                    <textarea id="technologies" name="technologies" rows="3" class="f-input" maxlength="1000" placeholder="e.g. Python, FastAPI, React, PostgreSQL"></textarea>
+                  </div>
+                  <div data-field="aiModels">
+                    <label class="f-label" for="aiModels">AI/ML Models or APIs Used</label>
+                    <textarea id="aiModels" name="aiModels" rows="3" class="f-input" maxlength="1000" placeholder="e.g. Claude API, scikit-learn RandomForest, Whisper"></textarea>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- STEP 3: LINKS -->
+              <fieldset class="step hidden" data-step="3">
+                <legend class="step-title">Project links</legend>
+                <div class="space-y-4">
+                  <div data-field="githubUrl">
+                    <label class="f-label" for="githubUrl">GitHub Repository URL<span class="req">*</span></label>
+                    <input id="githubUrl" name="githubUrl" type="url" inputmode="url" class="f-input" maxlength="300" placeholder="https://github.com/your-team/your-project" required data-autoscheme/>
+                    <p class="f-hint">Make sure the repository is public, or share access with SVC before judging.</p>
+                  </div>
+                  <div data-field="liveUrl">
+                    <label class="f-label" for="liveUrl">Live Project / Deployment URL</label>
+                    <input id="liveUrl" name="liveUrl" type="url" inputmode="url" class="f-input" maxlength="300" placeholder="https://your-project.vercel.app" data-autoscheme/>
+                  </div>
+                  <div data-field="demoVideoUrl">
+                    <label class="f-label" for="demoVideoUrl">Demo Video URL <span class="opt-hint">(optional)</span></label>
+                    <input id="demoVideoUrl" name="demoVideoUrl" type="url" inputmode="url" class="f-input" maxlength="300" placeholder="YouTube, Google Drive or Loom link" data-autoscheme/>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- STEP 4: FILES -->
+              <fieldset class="step hidden" data-step="4">
+                <legend class="step-title">Upload files</legend>
+                <p class="text-[13.5px] text-ink/55 leading-[1.6] -mt-1 mb-5">Drag and drop files onto a box, or click it to browse. Remove <code>node_modules</code>, virtual environments and large datasets from your ZIP to keep it under the limit.</p>
+                <div id="dropzones" class="space-y-4"></div>
+              </fieldset>
+
+              <!-- STEP 5: REVIEW -->
+              <fieldset class="step hidden" data-step="5">
+                <legend class="step-title">Review &amp; submit</legend>
+                <p class="text-[14px] text-ink/60 -mt-1 mb-5">Check everything carefully. Use <b>Edit</b> to go back to any section.</p>
+                <div id="reviewBox" class="space-y-4"></div>
+                <label class="consent mt-5" data-field="confirm">
+                  <input type="checkbox" id="confirmBox" required/>
+                  <span class="text-[14px] text-ink/80 leading-[1.6]">I confirm this is my team's original work and the details above are correct.<span class="req">*</span></span>
+                </label>
+              </fieldset>
+
+              <!-- Upload progress -->
+              <div id="progressBox" class="hidden mt-6 rounded-xl border border-black/10 bg-cloud p-4" aria-live="polite">
+                <div class="flex items-center justify-between text-[13px] font-semibold text-ink">
+                  <span id="progressLabel">Uploading files…</span><span id="progressPct">0%</span>
+                </div>
+                <div class="bar mt-2"><i id="progressBar" style="width:0%"></i></div>
+                <ul id="progressList" class="mt-3 space-y-1.5 text-[12.5px] text-ink/70"></ul>
+              </div>
+
+              <div id="formError" class="hidden mt-6 rounded-xl bg-red-50 border border-red-200 text-red-800 p-4 text-[14px] leading-[1.6]" role="alert"></div>
+
+              <!-- Nav buttons -->
+              <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+                <button type="button" id="prevBtn" class="btn btn-outline px-5 py-3 rounded-xl invisible">Back</button>
+                <div class="flex items-center gap-3">
+                  <span id="stepCount" class="text-[13px] text-ink/50">Step 1 of 5</span>
+                  <button type="button" id="nextBtn" class="btn btn-primary px-6 py-3 rounded-xl">Continue</button>
+                  <button type="submit" id="submitBtn" class="btn btn-primary px-6 py-3 rounded-xl hidden">Submit Project</button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Success -->
+            <div id="successBox" class="hidden text-center py-6" tabindex="-1">
+              <div class="mx-auto w-16 h-16 rounded-full grid place-items-center bg-mint/20 text-[#0f8f74]">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h2 id="successTitle" class="mt-5 font-display font-bold text-[26px] sm:text-[30px] tracking-tightest text-ink">Project submitted!</h2>
+              <p id="successText" class="mt-2 text-[15px] text-ink/60 max-w-lg mx-auto leading-[1.7]"></p>
+              <div class="mt-6 inline-flex flex-col items-center rounded-2xl border border-royal/20 bg-royal/5 px-6 py-4">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-ink/50 font-semibold">Your reference ID</span>
+                <span id="successRef" class="mt-1 font-display font-bold text-[28px] tracking-wide text-navy select-all"></span>
+                <button type="button" id="copyRef" class="mt-2 text-[13px] font-semibold text-royal hover:text-ink">Copy reference ID</button>
+              </div>
+              <p class="mt-5 text-[13.5px] text-ink/60 max-w-md mx-auto leading-[1.6]">
+                <b>Save this reference ID.</b> To correct your submission later, use <i>Update existing submission</i> with your Team ID, this reference ID and the team leader's email.
+              </p>
+              <dl id="successSummary" class="mt-6 mx-auto max-w-md text-left text-[14px] grid grid-cols-[auto,1fr] gap-x-4 gap-y-1.5"></dl>
+              <div class="mt-7 flex flex-wrap justify-center gap-3">
+                <button type="button" onclick="window.print()" class="btn btn-outline px-5 py-3 rounded-xl">Print / save as PDF</button>
+                <a href="index.html" class="btn btn-primary px-5 py-3 rounded-xl">Back to SVC</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="lg:col-span-4">
+        <div class="lg:sticky lg:top-24 space-y-5">
+          <div class="rounded-2xl bg-cloud border border-black/5 p-6">
+            <div class="text-[11px] uppercase tracking-[0.18em] text-ink/45 font-semibold">Files &amp; limits</div>
+            <ul id="limitsList" class="mt-4 space-y-3 text-[13.5px] text-ink/75"></ul>
+          </div>
+          <div class="rounded-2xl bg-white border border-black/5 p-6 shadow-soft">
+            <div class="text-[11px] uppercase tracking-[0.18em] text-ink/45 font-semibold">Good to know</div>
+            <ul class="mt-3 space-y-2 text-[13.5px] text-ink/65 leading-[1.6] list-disc pl-4">
+              <li>One submission per Team ID. You can update it until the deadline.</li>
+              <li>Your files are stored privately and only SVC judges can open them.</li>
+              <li>Use a stable connection for the ZIP upload.</li>
+            </ul>
+            <a class="mt-4 inline-flex font-semibold text-royal hover:text-ink transition-colors text-[14px]" href="mailto:contact@svctechai.com?subject=Buildathon%202026">contact@svctechai.com</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink text-white/70">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+      <div class="flex items-center gap-3">
+        <img src="band_assets/logo-icon.png" alt="SVC" class="h-8 w-auto object-contain bg-white rounded-lg p-1"/>
+        <span>© 2026 SVC Tech AI Solutions Private Limited. All rights reserved.</span>
+      </div>
+      <div class="flex items-center gap-5 text-sm">
+        <a href="hackathon.html" class="hover:text-white transition-colors">Hackathon</a>
+        <a href="contact.html" class="hover:text-white transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

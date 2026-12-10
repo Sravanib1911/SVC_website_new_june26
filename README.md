@@ -13,6 +13,8 @@ Marketing and academy website for **SVC Tech AI Solutions Private Limited** — 
 | About | [`about.html`](about.html) | Mission, principles, history, vision |
 | Contact | [`contact.html`](contact.html) | Enquiry form and direct contact details |
 | Hackathon | [`hackathon.html`](hackathon.html) | AIML Hackathon registration form (separate from the contact form) |
+| Buildathon | [`buildathon.html`](buildathon.html) | SVC Buildathon 2026 project submission portal (multi-step form + file uploads) |
+| Buildathon admin | [`buildathon-admin.html`](buildathon-admin.html) | Secure dashboard to review, filter, download and export submissions (not indexed) |
 
 ## Tech stack
 
@@ -98,6 +100,12 @@ User on Apps → contact.html?from=apps → form submits with source=apps
 
 The script URL stays server-side only; it is not exposed in the website code.
 
+## Buildathon 2026 submission portal
+
+Teams submit their project details, links and files (documentation, project ZIP, screenshots and more) at `/buildathon.html`. Admins review submissions at `/buildathon-admin.html`. Data is stored in **Supabase** (Postgres and a private Storage bucket). Files go straight from the browser to Storage through signed URLs, and the service-role key stays server-side in Vercel.
+
+Setup (SQL, admin user, environment variables), security model and test checklist: **[docs/BUILDATHON.md](docs/BUILDATHON.md)**.
+
 ## Project structure
 
 ```
@@ -107,10 +115,19 @@ The script URL stays server-side only; it is not exposed in the website code.
 │   ├── styles.css       # shared styles, animations
 │   ├── site.js          # nav toggle, scroll-reveal, count-up
 │   ├── forms.js         # contact form submission
-│   └── hackathon.js     # hackathon registration form (conditional questions + submit)
+│   ├── hackathon.js     # hackathon registration form (conditional questions + submit)
+│   ├── buildathon.js    # buildathon submission wizard + uploads
+│   └── buildathon-admin.js # buildathon admin dashboard
 ├── api/
 │   ├── contact.js       # Vercel serverless → Google Sheets
-│   └── hackathon.js     # Vercel serverless → Google Sheets ("Hackathon" tab)
+│   ├── hackathon.js     # Vercel serverless → Google Sheets ("Hackathon" tab)
+│   ├── buildathon.js    # buildathon public API (config, start, finalize, lookup)
+│   ├── buildathon-admin.js # buildathon admin API (login, list, detail, status, settings, export)
+│   └── _lib/buildathon/ # shared server code (not deployed as separate functions)
+├── supabase/
+│   └── buildathon.sql   # tables, RLS, private storage bucket
+├── docs/
+│   └── BUILDATHON.md    # portal setup, security and testing
 ├── google-apps-script/
 │   ├── contact-form.gs  # paste into the contact form's Google Sheet
 │   └── hackathon-form.gs # paste into the hackathon registrations Google Sheet

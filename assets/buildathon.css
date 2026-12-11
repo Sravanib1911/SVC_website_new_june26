@@ -1,4 +1,4 @@
-/* ============ SVC Buildathon 2026 — portal + admin styles ============ */
+/* ============ SVC Buildathon 2026 — submission portal styles ============ */
 
 /* Hero orbs */
 .orb { position:absolute; border-radius:9999px; filter:blur(70px); pointer-events:none; }
@@ -109,31 +109,9 @@
 .rv-grid dt { color:rgba(10,20,48,.5); }
 .rv-grid dd { color:#0A1430; word-break:break-word; white-space:pre-wrap; }
 
-/* ===== Admin ===== */
-.stat { border-radius:16px; border:1px solid rgba(0,0,0,.06); background:#fff; padding:16px 18px; box-shadow:0 1px 2px rgba(11,50,145,.05); }
-.stat .k { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:rgba(10,20,48,.5); font-weight:600; }
-.stat .v { margin-top:6px; font: 700 28px/1 Sora, system-ui, sans-serif; color:#0A1430; }
-.badge { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; border-radius:999px; padding:3px 10px; white-space:nowrap; }
-.badge::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
-.st-submitted { background:#EAF1FF; color:#1D4EA2; }
-.st-under_review { background:#FFF6E5; color:#B54708; }
-.st-shortlisted { background:#E7FBF5; color:#0f8f74; }
-.st-rejected { background:#FEF3F2; color:#B42318; }
-.tbl { width:100%; border-collapse:separate; border-spacing:0; font-size:13.5px; }
-.tbl th { text-align:left; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:rgba(10,20,48,.5); font-weight:600; padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.07); white-space:nowrap; background:#FBFCFE; position:sticky; top:0; }
-.tbl td { padding:12px; border-bottom:1px solid rgba(0,0,0,.05); vertical-align:top; color:#0A1430; }
-.tbl tr:hover td { background:#F8FAFE; }
+/* Inline text button */
 .link-btn { font-weight:600; color:#1D4EA2; }
 .link-btn:hover { color:#0A1430; text-decoration:underline; }
-.modal-back { position:fixed; inset:0; background:rgba(10,20,48,.45); backdrop-filter: blur(3px); z-index:60; display:flex; align-items:flex-start; justify-content:center; padding:24px 12px; overflow-y:auto; }
-.modal { width:100%; max-width:860px; background:#fff; border-radius:20px; box-shadow:0 30px 80px -20px rgba(10,20,48,.5); }
-.switch { position:relative; display:inline-flex; width:44px; height:24px; flex:none; }
-.switch input { opacity:0; width:0; height:0; }
-.switch span { position:absolute; inset:0; border-radius:999px; background:#CBD3E1; transition: background-color .2s ease; cursor:pointer; }
-.switch span::after { content:''; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); transition: transform .2s ease; }
-.switch input:checked + span { background:#1D4EA2; }
-.switch input:checked + span::after { transform: translateX(20px); }
-.switch input:focus-visible + span { box-shadow:0 0 0 3px rgba(67,227,194,.45); }
 
 @media print {
   header, footer, aside, #modeTabs, .page-hero, section:not(#submit) { display:none !important; }

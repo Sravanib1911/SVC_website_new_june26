@@ -379,30 +379,36 @@
     return o;
   }
 
-  function uploadOne(item, file, onProgress) {
-    function attempt() {
-      return new Promise(function (resolve, reject) {
-        var xhr = new XMLHttpRequest();
-        xhr.open('PUT', item.signedUrl);
-        xhr.setRequestHeader('Content-Type', item.contentType);
-        xhr.upload.onprogress = function (e) { if (e.lengthComputable) onProgress(e.loaded); };
-        xhr.onload = function () {
-          if (xhr.status >= 200 && xhr.status < 300) { onProgress(file.size); resolve(); }
-          else {
-            var msg = 'Upload of "' + file.name + '" failed (' + xhr.status + ').';
-            try { var d = JSON.parse(xhr.responseText); if (d && (d.message || d.error)) msg += ' ' + (d.message || d.error); } catch (e) {}
-            var err = new Error(msg); err.http = true; reject(err);
-          }
-        };
-        xhr.onerror = function () { var e = new Error('Connection lost while uploading "' + file.name + '".'); e.network = true; reject(e); };
-        xhr.send(file);
-      });
-    }
-    return attempt().catch(function (err) {
-      if (!err.network) throw err;
-      onProgress(0);
-      return new Promise(function (r) { setTimeout(r, 1500); }).then(attempt);
+  function readBase64(blob) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { var s = String(r.result); resolve(s.slice(s.indexOf(',') + 1)); };
+      r.onerror = function () { reject(new Error('Could not read the file from your device.')); };
+      r.readAsDataURL(blob);
     });
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  /* Send one file in pieces to Google Drive (via our server); resumes after dropped connections. */
+  function uploadOne(uploadId, index, file, chunkSize, onProgress) {
+    var offset = 0, failures = 0;
+    function next() {
+      if (offset >= file.size) return Promise.resolve();
+      var end = Math.min(file.size, offset + chunkSize);
+      return readBase64(file.slice(offset, end))
+        .then(function (data) { return api('chunk', 'POST', { uploadId: uploadId, index: index, offset: offset, data: data }); })
+        .then(function (r) {
+          failures = 0;
+          offset = r.done ? file.size : r.received;
+          onProgress(offset);
+          return next();
+        }, function (err) {
+          var retryable = err.network || !err.status || err.status >= 500;
+          if (!retryable || ++failures > 4) throw err;
+          return wait(1500 * failures).then(next);
+        });
+    }
+    return next();
   }
 
   function setBusy(on, label) {
@@ -431,7 +437,7 @@
       files: picked.map(function (p) { return { kind: p.kind, name: p.file.name, size: p.file.size }; }),
     }))
       .then(function (start) {
-        if (!start.uploads.length) return start;
+        if (!start.files.length) return start;
         setBusy(true, 'Uploading…');
         var total = picked.reduce(function (s, p) { return s + p.file.size; }, 0);
         var loaded = picked.map(function () { return 0; });
@@ -453,16 +459,16 @@
           $('progressPct').textContent = pct + '%';
         }
         var chain = Promise.resolve();
-        start.uploads.forEach(function (u, i) {
+        start.files.forEach(function (u, i) {
           chain = chain.then(function () {
             rows[i].textContent = 'uploading…';
-            return uploadOne(u, picked[i].file, function (b) {
+            return uploadOne(start.uploadId, u.index, picked[i].file, start.chunkSize, function (b) {
               loaded[i] = b; paint();
               rows[i].textContent = Math.round((b / picked[i].file.size) * 100) + '%';
             }).then(function () { rows[i].textContent = '✓ uploaded'; rows[i].className = 'flex-none text-[#0f8f74] font-semibold'; });
           });
         });
-        return chain.then(function () { $('progressLabel').textContent = 'Verifying files…'; return start; });
+        return chain.then(function () { $('progressLabel').textContent = 'Saving to Google Drive…'; return start; });
       })
       .then(function (start) {
         setBusy(true, 'Saving…');

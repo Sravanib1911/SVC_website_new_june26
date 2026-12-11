@@ -1,24 +1,10 @@
 /**
- * Small HTTP helpers shared by the Buildathon functions.
+ * Small HTTP helpers shared by the Buildathon function.
  */
-import { dbSelect } from './supabase.js';
-
-export function send(res, status, data, extraHeaders = {}) {
+export function send(res, status, data) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  for (const [k, v] of Object.entries(extraHeaders)) res.setHeader(k, v);
   return res.status(status).json(data);
-}
-
-export function readCookie(req, name) {
-  if (req.cookies && req.cookies[name] !== undefined) return req.cookies[name];
-  const raw = req.headers && req.headers.cookie;
-  if (!raw) return '';
-  for (const part of raw.split(';')) {
-    const i = part.indexOf('=');
-    if (i > -1 && part.slice(0, i).trim() === name) return decodeURIComponent(part.slice(i + 1).trim());
-  }
-  return '';
 }
 
 export function query(req, name) {
@@ -30,22 +16,44 @@ export function query(req, name) {
   }
 }
 
-/** Current portal settings (single row). */
-export async function getSettings() {
-  const rows = await dbSelect('buildathon_settings', 'id=eq.1&select=*');
-  const s = (rows && rows[0]) || {};
-  return {
-    submissionsOpen: s.submissions_open !== false,
-    deadline: s.deadline || null,
-    allowUpdates: s.allow_updates !== false,
-    updatedAt: s.updated_at || null,
-    updatedBy: s.updated_by || '',
-  };
+export class ConfigError extends Error {}
+export class HttpError extends Error {
+  constructor(status, message, extra) {
+    super(message);
+    this.status = status;
+    Object.assign(this, extra || {});
+  }
 }
 
-/** Is the portal accepting submissions at time `at` (default now)? */
-export function acceptingAt(settings, at = new Date()) {
-  if (!settings.submissionsOpen) return false;
-  if (settings.deadline && at.getTime() > new Date(settings.deadline).getTime()) return false;
-  return true;
+/**
+ * Call the Buildathon Apps Script web app (google-apps-script/buildathon.gs).
+ * The URL and token live only in Vercel env vars.
+ */
+export async function callScript(action, payload = {}) {
+  const url = process.env.BUILDATHON_SCRIPT_URL;
+  const token = process.env.BUILDATHON_SCRIPT_TOKEN;
+  if (!url || !token) throw new ConfigError('BUILDATHON_SCRIPT_URL / BUILDATHON_SCRIPT_TOKEN are not set.');
+  let res;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ ...payload, action, token }),
+      redirect: 'follow',
+    });
+  } catch {
+    throw new HttpError(502, 'Could not reach the submission service. Please try again.');
+  }
+  const text = await res.text();
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new HttpError(502, 'The submission service is not responding correctly. Please try again in a minute.');
+  }
+  if (!data.ok) {
+    if (data.status === 401) throw new ConfigError('Apps Script rejected the token (check BUILDATHON_SCRIPT_TOKEN).');
+    throw new HttpError(data.status || 500, data.error || 'Something went wrong.', { fields: data.fields, duplicate: data.duplicate });
+  }
+  return data;
 }

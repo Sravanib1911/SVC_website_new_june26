@@ -36,14 +36,12 @@ const MB = 1024 * 1024;
 
 /**
  * Accepted file types. `mime` is what the browser is told to send (normalised
- * by extension, so Windows' odd ZIP types don't matter); `magic` is checked
+ * by extension, so odd browser-reported types don't matter); `magic` is checked
  * against the first bytes of the file (in the Apps Script, on the first chunk).
  */
 export const TYPES = {
   pdf:  { mime: 'application/pdf', magic: 'pdf' },
   docx: { mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', magic: 'zip' },
-  pptx: { mime: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', magic: 'zip' },
-  zip:  { mime: 'application/zip', magic: 'zip' },
   png:  { mime: 'image/png', magic: 'png' },
   jpg:  { mime: 'image/jpeg', magic: 'jpg' },
   jpeg: { mime: 'image/jpeg', magic: 'jpg' },
@@ -51,11 +49,11 @@ export const TYPES = {
 
 export const FILE_RULES = {
   documentation: { label: 'Project Documentation', exts: ['pdf', 'docx'], maxBytes: 10 * MB, maxFiles: 1, required: true },
-  project_zip:   { label: 'Complete Project Folder (ZIP)', exts: ['zip'], maxBytes: 50 * MB, maxFiles: 1, required: true },
-  screenshots:   { label: 'Application Screenshots', exts: ['png', 'jpg', 'jpeg'], maxBytes: 5 * MB, maxFiles: 8, required: false },
-  architecture:  { label: 'Architecture Diagram', exts: ['png', 'jpg', 'jpeg', 'pdf'], maxBytes: 10 * MB, maxFiles: 1, required: false },
-  supporting:    { label: 'Additional Supporting Documents', exts: ['pdf', 'docx', 'pptx', 'png', 'jpg', 'jpeg'], maxBytes: 10 * MB, maxFiles: 5, required: false },
+  screenshots:   { label: 'Project Screenshots', exts: ['png', 'jpg', 'jpeg'], maxBytes: 5 * MB, maxFiles: 8, required: true },
 };
+
+/** Team members besides the leader (each gets a certificate, so name + email + phone are required). */
+export const MAX_MEMBERS = 5;
 
 /** Upload chunk size (must be a multiple of 256 KB for Google Drive; base64 keeps it under Vercel's 4.5 MB body limit). */
 export const CHUNK_SIZE = 10 * 256 * 1024;

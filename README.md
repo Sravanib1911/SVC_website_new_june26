@@ -101,7 +101,7 @@ The script URL stays server-side only; it is not exposed in the website code.
 
 ## Buildathon 2026 submission portal
 
-Teams submit their project details, links and files (documentation, project ZIP, screenshots and more) at `/buildathon.html`. No logins. Each submission becomes a row in a **Google Sheet**, and its files go into a per-team folder in **Google Drive**, through the Apps Script in [`google-apps-script/buildathon.gs`](google-apps-script/buildathon.gs).
+Teams submit a simple one-page form at `/buildathon.html`: leader name, email, phone, city and state, every team member's name, email and phone (all get certificates), problem statement, project title, a **public GitHub repository link**, the project documentation (PDF/DOCX) and screenshots. No logins. Each submission becomes a row in a **Google Sheet** (plus one row per person in the **Participants** tab), and its files go into a per-team folder in **Google Drive**, through the Apps Script in [`google-apps-script/buildathon.gs`](google-apps-script/buildathon.gs).
 
 Setup, how it works and the test checklist: **[docs/BUILDATHON.md](docs/BUILDATHON.md)**.
 

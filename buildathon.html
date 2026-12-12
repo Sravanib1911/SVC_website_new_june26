@@ -187,90 +187,107 @@
 
             <!-- Update lookup -->
             <form id="lookupForm" class="hidden mt-6 space-y-4" novalidate>
-              <p class="text-[14px] text-ink/60 leading-[1.6]">Enter the details from your confirmation to load your submission. You can then edit it and replace any files.</p>
-              <div class="grid sm:grid-cols-3 gap-4">
-                <div data-field="teamId">
-                  <label class="f-label" for="luTeamId">Team ID<span class="req">*</span></label>
-                  <input id="luTeamId" name="teamId" class="f-input uppercase" autocomplete="off" maxlength="30" required/>
-                </div>
-                <div data-field="referenceId">
+              <p class="text-[14px] text-ink/60 leading-[1.6]">Enter your reference ID and the email you submitted with. You can then edit your details and replace files.</p>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
                   <label class="f-label" for="luRef">Reference ID<span class="req">*</span></label>
                   <input id="luRef" name="referenceId" class="f-input uppercase" placeholder="BA26-XXXX-XXXX" autocomplete="off" maxlength="20" required/>
                 </div>
-                <div data-field="email">
-                  <label class="f-label" for="luEmail">Team leader email<span class="req">*</span></label>
+                <div>
+                  <label class="f-label" for="luEmail">Your email<span class="req">*</span></label>
                   <input id="luEmail" name="email" type="email" class="f-input" autocomplete="email" required/>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-3">
                 <button type="submit" class="btn btn-primary px-5 py-3 rounded-xl" id="lookupBtn">Load my submission</button>
-                <span class="text-[13px] text-ink/50">Lost your reference ID? Email <a class="text-royal font-semibold" href="mailto:contact@svctechai.com?subject=Buildathon%202026%20reference%20ID">contact@svctechai.com</a> from the team leader's email.</span>
+                <span class="text-[13px] text-ink/50">Lost your reference ID? Email <a class="text-royal font-semibold" href="mailto:contact@svctechai.com?subject=Buildathon%202026%20reference%20ID">contact@svctechai.com</a> from the same email.</span>
               </div>
               <div id="lookupError" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-800 p-3 text-[14px]" role="alert"></div>
             </form>
 
-            <!-- Wizard -->
-            <form id="subForm" class="mt-6" novalidate>
-              <div id="updateBanner" class="hidden mb-6 rounded-xl bg-royal/5 border border-royal/20 text-ink p-4 text-[14px] leading-[1.6]"></div>
+            <!-- Submission form -->
+            <form id="subForm" class="mt-6 space-y-9" novalidate>
+              <div id="updateBanner" class="hidden rounded-xl bg-royal/5 border border-royal/20 text-ink p-4 text-[14px] leading-[1.6]"></div>
 
-              <!-- Progress -->
-              <ol class="stepper" id="stepper" aria-label="Submission progress">
-                <li data-step-dot="1" class="is-current"><span>1</span><em>Team</em></li>
-                <li data-step-dot="2"><span>2</span><em>Project</em></li>
-                <li data-step-dot="3"><span>3</span><em>Links</em></li>
-                <li data-step-dot="4"><span>4</span><em>Files</em></li>
-                <li data-step-dot="5"><span>5</span><em>Review</em></li>
-              </ol>
-
-              <!-- STEP 1: TEAM -->
-              <fieldset class="step" data-step="1">
-                <legend class="step-title">Team information</legend>
+              <!-- Your details -->
+              <fieldset>
+                <legend class="step-title">Your details</legend>
                 <div class="grid sm:grid-cols-2 gap-4">
-                  <div data-field="teamId">
-                    <label class="f-label" for="teamId">Team ID<span class="req">*</span></label>
-                    <input id="teamId" name="teamId" class="f-input uppercase" maxlength="30" autocomplete="off" placeholder="e.g. SVC-BA-042" required/>
-                    <p class="f-hint">Use the Team ID SVC shared with your team. One submission per Team ID.</p>
-                  </div>
-                  <div data-field="teamName">
-                    <label class="f-label" for="teamName">Team Name<span class="req">*</span></label>
-                    <input id="teamName" name="teamName" class="f-input" maxlength="120" required/>
-                  </div>
-                  <div data-field="leaderName">
-                    <label class="f-label" for="leaderName">Team Leader Name<span class="req">*</span></label>
+                  <div class="sm:col-span-2" data-field="leaderName">
+                    <label class="f-label" for="leaderName">Full name<span class="req">*</span></label>
                     <input id="leaderName" name="leaderName" class="f-input" maxlength="120" autocomplete="name" required/>
                   </div>
                   <div data-field="leaderEmail">
-                    <label class="f-label" for="leaderEmail">Team Leader Email<span class="req">*</span></label>
+                    <label class="f-label" for="leaderEmail">Email<span class="req">*</span></label>
                     <input id="leaderEmail" name="leaderEmail" type="email" class="f-input" maxlength="160" autocomplete="email" inputmode="email" required/>
                   </div>
                   <div data-field="leaderPhone">
-                    <label class="f-label" for="leaderPhone">Team Leader Phone Number<span class="req">*</span></label>
+                    <label class="f-label" for="leaderPhone">Phone number<span class="req">*</span></label>
                     <input id="leaderPhone" name="leaderPhone" type="tel" class="f-input" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" required/>
                   </div>
-                  <div data-field="organization">
-                    <label class="f-label" for="organization">College / Organization Name</label>
-                    <input id="organization" name="organization" class="f-input" maxlength="160" autocomplete="organization"/>
+                  <div data-field="city">
+                    <label class="f-label" for="city">City<span class="req">*</span></label>
+                    <input id="city" name="city" class="f-input" maxlength="80" autocomplete="address-level2" required/>
                   </div>
-                  <div data-field="memberCount">
-                    <label class="f-label" for="memberCount">Number of Team Members</label>
-                    <select id="memberCount" name="memberCount" class="f-input">
-                      <option value="">Select</option>
-                      <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
-                      <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+                  <div data-field="state">
+                    <label class="f-label" for="state">State<span class="req">*</span></label>
+                    <select id="state" name="state" class="f-input" autocomplete="address-level1" required>
+                      <option value="">Select your state</option>
+                        <option>Andhra Pradesh</option>
+                        <option>Arunachal Pradesh</option>
+                        <option>Assam</option>
+                        <option>Bihar</option>
+                        <option>Chhattisgarh</option>
+                        <option>Goa</option>
+                        <option>Gujarat</option>
+                        <option>Haryana</option>
+                        <option>Himachal Pradesh</option>
+                        <option>Jharkhand</option>
+                        <option>Karnataka</option>
+                        <option>Kerala</option>
+                        <option>Madhya Pradesh</option>
+                        <option>Maharashtra</option>
+                        <option>Manipur</option>
+                        <option>Meghalaya</option>
+                        <option>Mizoram</option>
+                        <option>Nagaland</option>
+                        <option>Odisha</option>
+                        <option>Punjab</option>
+                        <option>Rajasthan</option>
+                        <option>Sikkim</option>
+                        <option>Tamil Nadu</option>
+                        <option>Telangana</option>
+                        <option>Tripura</option>
+                        <option>Uttar Pradesh</option>
+                        <option>Uttarakhand</option>
+                        <option>West Bengal</option>
+                        <option>Andaman and Nicobar Islands</option>
+                        <option>Chandigarh</option>
+                        <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                        <option>Delhi</option>
+                        <option>Jammu and Kashmir</option>
+                        <option>Ladakh</option>
+                        <option>Lakshadweep</option>
+                        <option>Puducherry</option>
+                        <option>Outside India</option>
                     </select>
-                  </div>
-                  <div class="sm:col-span-2" data-field="members">
-                    <label class="f-label" for="members">Team Members' Names</label>
-                    <textarea id="members" name="members" rows="3" class="f-input" maxlength="2000" placeholder="One name per line"></textarea>
                   </div>
                 </div>
               </fieldset>
 
-              <!-- STEP 2: PROJECT -->
-              <fieldset class="step hidden" data-step="2">
-                <legend class="step-title">Project information</legend>
+              <!-- Team members -->
+              <fieldset data-field="members">
+                <legend class="step-title">Team members</legend>
+                <p class="text-[13.5px] text-ink/55 leading-[1.6] -mt-2 mb-4">Every team member receives a certificate, so add each person with their own name, email and phone. Submitting solo? Leave this empty.</p>
+                <div id="membersList" class="space-y-4"></div>
+                <button type="button" id="addMember" class="mt-4 btn btn-outline px-4 py-2.5 rounded-xl text-[14px]">+ Add team member</button>
+              </fieldset>
+
+              <!-- Project -->
+              <fieldset>
+                <legend class="step-title">Your project</legend>
                 <div data-field="problemStatement">
-                  <span class="f-label">Selected Problem Statement<span class="req">*</span></span>
+                  <span class="f-label">Problem statement<span class="req">*</span></span>
                   <div class="mt-2 grid sm:grid-cols-2 gap-3" role="radiogroup">
                     <label class="ps-pick"><input type="radio" name="problemStatement" value="PS01" required/>
                       <span><b>Problem Statement 01</b>AI-Powered Education &amp; Career Intelligence Platform</span></label>
@@ -278,89 +295,44 @@
                       <span><b>Problem Statement 02</b>AI-Powered Business Growth &amp; Marketing Automation Platform</span></label>
                   </div>
                 </div>
-                <div class="grid sm:grid-cols-2 gap-4 mt-5">
-                  <div data-field="focusArea">
-                    <label class="f-label" for="focusArea">Primary focus area <span class="opt-hint">(optional)</span></label>
-                    <select id="focusArea" name="focusArea" class="f-input" disabled><option value="">Choose a problem statement first</option></select>
-                  </div>
+                <div class="grid gap-4 mt-5">
                   <div data-field="projectTitle">
-                    <label class="f-label" for="projectTitle">Project Title<span class="req">*</span></label>
+                    <label class="f-label" for="projectTitle">Project title<span class="req">*</span></label>
                     <input id="projectTitle" name="projectTitle" class="f-input" maxlength="160" required/>
                   </div>
-                  <div class="sm:col-span-2" data-field="description">
-                    <label class="f-label" for="description">Project Description<span class="req">*</span></label>
-                    <textarea id="description" name="description" rows="5" class="f-input" maxlength="5000" required placeholder="What does your project do, who is it for, and how does AI help?"></textarea>
-                    <p class="f-hint"><span id="descCount">0</span> / 5000 characters (minimum 30)</p>
-                  </div>
-                  <div data-field="technologies">
-                    <label class="f-label" for="technologies">Technologies Used</label>
-                    <textarea id="technologies" name="technologies" rows="3" class="f-input" maxlength="1000" placeholder="e.g. Python, FastAPI, React, PostgreSQL"></textarea>
-                  </div>
-                  <div data-field="aiModels">
-                    <label class="f-label" for="aiModels">AI/ML Models or APIs Used</label>
-                    <textarea id="aiModels" name="aiModels" rows="3" class="f-input" maxlength="1000" placeholder="e.g. Claude API, scikit-learn RandomForest, Whisper"></textarea>
-                  </div>
-                </div>
-              </fieldset>
-
-              <!-- STEP 3: LINKS -->
-              <fieldset class="step hidden" data-step="3">
-                <legend class="step-title">Project links</legend>
-                <div class="space-y-4">
                   <div data-field="githubUrl">
-                    <label class="f-label" for="githubUrl">GitHub Repository URL<span class="req">*</span></label>
+                    <label class="f-label" for="githubUrl">Public GitHub repository link<span class="req">*</span></label>
                     <input id="githubUrl" name="githubUrl" type="url" inputmode="url" class="f-input" maxlength="300" placeholder="https://github.com/your-team/your-project" required data-autoscheme/>
-                    <p class="f-hint">Make sure the repository is public, or share access with SVC before judging.</p>
-                  </div>
-                  <div data-field="liveUrl">
-                    <label class="f-label" for="liveUrl">Live Project / Deployment URL</label>
-                    <input id="liveUrl" name="liveUrl" type="url" inputmode="url" class="f-input" maxlength="300" placeholder="https://your-project.vercel.app" data-autoscheme/>
-                  </div>
-                  <div data-field="demoVideoUrl">
-                    <label class="f-label" for="demoVideoUrl">Demo Video URL <span class="opt-hint">(optional)</span></label>
-                    <input id="demoVideoUrl" name="demoVideoUrl" type="url" inputmode="url" class="f-input" maxlength="300" placeholder="YouTube, Google Drive or Loom link" data-autoscheme/>
+                    <p class="f-hint">The repository must be <b>public</b>. Include a README (what it does and how to run it), all source code and a dependency file such as <code>requirements.txt</code> or <code>package.json</code>. Never commit passwords or API keys: add a <code>.env.example</code> instead.</p>
                   </div>
                 </div>
               </fieldset>
 
-              <!-- STEP 4: FILES -->
-              <fieldset class="step hidden" data-step="4">
+              <!-- Files -->
+              <fieldset>
                 <legend class="step-title">Upload files</legend>
-                <p class="text-[13.5px] text-ink/55 leading-[1.6] -mt-1 mb-5">Drag and drop files onto a box, or click it to browse. Remove <code>node_modules</code>, virtual environments and large datasets from your ZIP to keep it under the limit.</p>
+                <p class="text-[13.5px] text-ink/55 leading-[1.6] -mt-2 mb-4">Drag and drop onto a box, or click it to browse.</p>
                 <div id="dropzones" class="space-y-4"></div>
               </fieldset>
 
-              <!-- STEP 5: REVIEW -->
-              <fieldset class="step hidden" data-step="5">
-                <legend class="step-title">Review &amp; submit</legend>
-                <p class="text-[14px] text-ink/60 -mt-1 mb-5">Check everything carefully. Use <b>Edit</b> to go back to any section.</p>
-                <div id="reviewBox" class="space-y-4"></div>
-                <label class="consent mt-5" data-field="confirm">
-                  <input type="checkbox" id="confirmBox" required/>
-                  <span class="text-[14px] text-ink/80 leading-[1.6]">I confirm this is my team's original work and the details above are correct.<span class="req">*</span></span>
-                </label>
-              </fieldset>
+              <label class="consent" data-field="confirm">
+                <input type="checkbox" id="confirmBox" required/>
+                <span class="text-[14px] text-ink/80 leading-[1.6]">I confirm this is my team's original work and the details above are correct.<span class="req">*</span></span>
+              </label>
 
               <!-- Upload progress -->
-              <div id="progressBox" class="hidden mt-6 rounded-xl border border-black/10 bg-cloud p-4" aria-live="polite">
+              <div id="progressBox" class="hidden rounded-xl border border-black/10 bg-cloud p-4" aria-live="polite">
                 <div class="flex items-center justify-between text-[13px] font-semibold text-ink">
                   <span id="progressLabel">Uploading files…</span><span id="progressPct">0%</span>
                 </div>
                 <div class="bar mt-2"><i id="progressBar" style="width:0%"></i></div>
                 <ul id="progressList" class="mt-3 space-y-1.5 text-[12.5px] text-ink/70"></ul>
+                <p class="mt-3 text-[12.5px] text-ink/50">Please keep this page open until you see your reference ID.</p>
               </div>
 
-              <div id="formError" class="hidden mt-6 rounded-xl bg-red-50 border border-red-200 text-red-800 p-4 text-[14px] leading-[1.6]" role="alert"></div>
+              <div id="formError" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-800 p-4 text-[14px] leading-[1.6]" role="alert"></div>
 
-              <!-- Nav buttons -->
-              <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
-                <button type="button" id="prevBtn" class="btn btn-outline px-5 py-3 rounded-xl invisible">Back</button>
-                <div class="flex items-center gap-3">
-                  <span id="stepCount" class="text-[13px] text-ink/50">Step 1 of 5</span>
-                  <button type="button" id="nextBtn" class="btn btn-primary px-6 py-3 rounded-xl">Continue</button>
-                  <button type="submit" id="submitBtn" class="btn btn-primary px-6 py-3 rounded-xl hidden">Submit Project</button>
-                </div>
-              </div>
+              <button type="submit" id="submitBtn" class="btn btn-primary w-full sm:w-auto justify-center px-8 py-3.5 rounded-xl">Submit Project</button>
             </form>
 
             <!-- Success -->
@@ -376,7 +348,7 @@
                 <button type="button" id="copyRef" class="mt-2 text-[13px] font-semibold text-royal hover:text-ink">Copy reference ID</button>
               </div>
               <p class="mt-5 text-[13.5px] text-ink/60 max-w-md mx-auto leading-[1.6]">
-                <b>Save this reference ID.</b> To correct your submission later, use <i>Update existing submission</i> with your Team ID, this reference ID and the team leader's email.
+                <b>Save this reference ID.</b> To change your submission later, use <i>Update existing submission</i> with this reference ID and your email.
               </p>
               <dl id="successSummary" class="mt-6 mx-auto max-w-md text-left text-[14px] grid grid-cols-[auto,1fr] gap-x-4 gap-y-1.5"></dl>
               <div class="mt-7 flex flex-wrap justify-center gap-3">
@@ -393,15 +365,20 @@
       <aside class="lg:col-span-4">
         <div class="lg:sticky lg:top-24 space-y-5">
           <div class="rounded-2xl bg-cloud border border-black/5 p-6">
-            <div class="text-[11px] uppercase tracking-[0.18em] text-ink/45 font-semibold">Files &amp; limits</div>
+            <div class="text-[11px] uppercase tracking-[0.18em] text-ink/45 font-semibold">What to submit</div>
             <ul id="limitsList" class="mt-4 space-y-3 text-[13.5px] text-ink/75"></ul>
+            <div class="mt-3 flex flex-col">
+              <span class="font-medium text-ink text-[13.5px]">Code</span>
+              <span class="text-ink/55 text-[12.5px]">Public GitHub repository link</span>
+            </div>
           </div>
           <div class="rounded-2xl bg-white border border-black/5 p-6 shadow-soft">
             <div class="text-[11px] uppercase tracking-[0.18em] text-ink/45 font-semibold">Good to know</div>
             <ul class="mt-3 space-y-2 text-[13.5px] text-ink/65 leading-[1.6] list-disc pl-4">
-              <li>One submission per Team ID. You can update it until the deadline.</li>
-              <li>Your files are stored privately and only SVC judges can open them.</li>
-              <li>Use a stable connection for the ZIP upload.</li>
+              <li>One submission per team, made by one person with their email.</li>
+              <li>Every team member listed gets a certificate.</li>
+              <li>You can update your submission until the deadline.</li>
+              <li>Your files are stored privately; only SVC judges can open them.</li>
             </ul>
             <a class="mt-4 inline-flex font-semibold text-royal hover:text-ink transition-colors text-[14px]" href="mailto:contact@svctechai.com?subject=Buildathon%202026">contact@svctechai.com</a>
           </div>

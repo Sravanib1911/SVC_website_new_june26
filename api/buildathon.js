@@ -5,7 +5,7 @@
  * Apps Script in google-apps-script/buildathon.gs. No logins: teams just submit.
  *
  *   GET  ?action=config    portal status, deadline, problem statements, file rules
- *   POST ?action=lookup    { teamId, referenceId, email } → the team's submission (for updates)
+ *   POST ?action=lookup    { referenceId, email } → the team's submission (for updates)
  *   POST ?action=start     { mode, form, files[{kind,name,size}], referenceId?, email? }
  *                          → { uploadId, chunkSize, files[{index,kind,name,size}] }
  *   POST ?action=chunk     { uploadId, index, offset, data(base64) } → { received, done }
@@ -16,7 +16,7 @@
 import { CHUNK_SIZE, FILE_RULES, PROBLEM_STATEMENTS, TYPES, publicFileRules } from './_lib/buildathon/config.js';
 import { ConfigError, HttpError, callScript, query, send } from './_lib/buildathon/http.js';
 import {
-  ValidationError, extOf, normalizeReferenceId, normalizeTeamId, sanitizeFilename, validateFileList, validateForm,
+  ValidationError, checkGithubPublic, extOf, normalizeReferenceId, sanitizeFilename, validateFileList, validateForm,
 } from './_lib/buildathon/validate.js';
 
 export const config = { maxDuration: 60 };
@@ -50,10 +50,9 @@ async function getConfig() {
 }
 
 async function lookup(body) {
-  const teamId = normalizeTeamId(body.teamId);
   const c = creds(body);
-  if (!teamId || !c.referenceId || !c.email) throw new ValidationError('Please enter your Team ID, reference ID and leader email.');
-  const r = await callScript('lookup', { teamId, ...c });
+  if (!c.referenceId || !c.email) throw new ValidationError('Please enter your reference ID and email.');
+  const r = await callScript('lookup', c);
   return { submission: r.submission };
 }
 
@@ -62,6 +61,8 @@ async function start(body) {
   const row = validateForm(body.form);
   const files = Array.isArray(body.files) ? body.files.slice(0, 20) : [];
   validateFileList(files, m);
+  await checkGithubPublic(row.github_url);
+  const prefix = sanitizeFilename(row.leader_name).replace(/\.[^.]*$/, '').slice(0, 40);
   const counters = {};
   const planned = files.map((f) => {
     counters[f.kind] = (counters[f.kind] || 0) + 1;
@@ -69,7 +70,7 @@ async function start(body) {
     return {
       kind: f.kind,
       name: String(f.name).slice(0, 200),
-      safeName: `${f.kind}-${counters[f.kind]}-${sanitizeFilename(f.name)}`,
+      safeName: `${prefix}__${f.kind}-${counters[f.kind]}-${sanitizeFilename(f.name)}`,
       size: Number(f.size),
       ext,
       mime: TYPES[ext].mime,
@@ -106,8 +107,8 @@ async function finalize(body) {
   if (m === 'update') Object.assign(payload, creds(body));
   const r = await callScript('finalize', payload);
   return {
-    success: true, mode: r.mode, referenceId: r.referenceId, teamId: r.teamId, teamName: r.teamName,
-    projectTitle: r.projectTitle, submittedAt: r.submittedAt, updatedAt: r.updatedAt,
+    success: true, mode: r.mode, referenceId: r.referenceId, leaderName: r.leaderName,
+    projectTitle: r.projectTitle, memberCount: r.memberCount, submittedAt: r.submittedAt, updatedAt: r.updatedAt,
   };
 }
 

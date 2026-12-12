@@ -9,11 +9,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var form, cfg = null;
   var state = {
-    mode: 'new',
     files: {},          // kind -> [File]
-    existing: [],       // update mode: [{kind,name,size}]
-    removeKinds: {},    // update mode: optional kinds to delete
-    creds: null,        // update mode: {referenceId, email}
     busy: false,
     dirty: false,
     done: false,
@@ -216,12 +212,7 @@
   /* ------------------------------- files ------------------------------- */
 
   function currentCount(kind) {
-    var n = (state.files[kind] || []).length;
-    if (n) return n;
-    if (state.mode === 'update' && !state.removeKinds[kind]) {
-      return state.existing.filter(function (f) { return f.kind === kind; }).length;
-    }
-    return 0;
+    return (state.files[kind] || []).length;
   }
 
   function renderDropzones() {
@@ -248,19 +239,11 @@
       zone.appendChild(input);
 
       var list = el('div', { class: 'dz-files' });
-      if (state.mode === 'update' && !(state.files[kind] || []).length && !state.removeKinds[kind]) {
-        state.existing.filter(function (f) { return f.kind === kind; }).forEach(function (f) {
-          list.appendChild(fileRow(f.name, f.size, 'Current', 'tag-current', null));
-        });
-      }
       (state.files[kind] || []).forEach(function (f, i) {
-        list.appendChild(fileRow(f.name, f.size, state.mode === 'update' ? 'New' : '', 'tag-new', function () {
+        list.appendChild(fileRow(f.name, f.size, '', 'tag-new', function () {
           state.files[kind].splice(i, 1); renderDropzones();
         }));
       });
-      if (state.mode === 'update' && (state.files[kind] || []).length && state.existing.some(function (f) { return f.kind === kind; })) {
-        list.appendChild(el('div', { class: 'text-[12.5px] text-ink/55' }, 'These will replace your current ' + r.label.toLowerCase() + '.'));
-      }
       zone.appendChild(list);
       zone.appendChild(el('p', { class: 'field-error hidden' }));
 
@@ -358,7 +341,7 @@
   function setBusy(on, label) {
     state.busy = on;
     $('submitBtn').disabled = on;
-    $('submitBtn').textContent = on ? (label || 'Submitting…') : (state.mode === 'update' ? 'Save Changes' : 'Submit Project');
+    $('submitBtn').textContent = on ? (label || 'Submitting…') : 'Submit Project';
   }
 
   function submit(e) {
@@ -370,8 +353,7 @@
     Object.keys(state.files).forEach(function (kind) {
       state.files[kind].forEach(function (f) { picked.push({ kind: kind, file: f }); });
     });
-    var base = { mode: state.mode, form: payloadForm };
-    if (state.mode === 'update') { base.referenceId = state.creds.referenceId; base.email = state.creds.email; }
+    var base = { mode: 'new', form: payloadForm };
 
     setBusy(true, 'Checking details…');
     api('start', 'POST', Object.assign({}, base, {
@@ -416,7 +398,6 @@
         setBusy(true, 'Saving…');
         return api('finalize', 'POST', Object.assign({}, base, {
           uploadId: start.uploadId,
-          removeKinds: Object.keys(state.removeKinds),
         }));
       })
       .then(showSuccess)
@@ -428,11 +409,9 @@
           Object.keys(fields).forEach(function (k) { setFieldError(k, fields[k]); });
           showFormError(err.message);
         } else if (err.data && err.data.duplicate) {
-          showFormError(err.message, 'Update existing submission →', function () {
-            var email = val('leaderEmail');
-            switchMode('update');
-            $('luEmail').value = email;
-          });
+          setFieldError('leaderEmail', 'This email has already submitted a project.');
+          showFormError('A project has already been submitted with this email. Only one submission is allowed per email. ' +
+            'To change something, email contact@svctechai.com from this email.');
         } else {
           showFormError(err.message || 'Something went wrong. Please try again.');
         }
@@ -445,17 +424,12 @@
     state.dirty = false;
     state.busy = false;
     form.classList.add('hidden');
-    $('modeTabs').classList.add('hidden');
-    $('lookupForm').classList.add('hidden');
-    $('successTitle').textContent = r.mode === 'update' ? 'Submission updated!' : 'Project submitted!';
-    $('successText').textContent = r.mode === 'update'
-      ? 'Your changes to "' + r.projectTitle + '" have been saved.'
-      : 'Thank you, ' + r.leaderName + '. Your project "' + r.projectTitle + '" has been received by SVC.';
+    $('successText').textContent = 'Thank you, ' + r.leaderName + '. Your project "' + r.projectTitle + '" has been received by SVC.';
     $('successRef').textContent = r.referenceId;
     var dl = $('successSummary');
     dl.innerHTML = '';
     [['Submitted by', r.leaderName], ['Project', r.projectTitle], ['Team size', String(r.memberCount)],
-      [r.mode === 'update' ? 'Updated' : 'Submitted', fmtDate(r.mode === 'update' ? r.updatedAt : r.submittedAt)]].forEach(function (p) {
+      ['Submitted', fmtDate(r.submittedAt)]].forEach(function (p) {
       dl.appendChild(el('dt', { class: 'text-ink/50' }, p[0]));
       dl.appendChild(el('dd', { class: 'text-ink font-medium' }, p[1]));
     });
@@ -463,79 +437,6 @@
     box.classList.remove('hidden');
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     box.focus({ preventScroll: true });
-  }
-
-  /* ------------------------------- modes ------------------------------- */
-
-  function resetForm() {
-    form.reset();
-    state.files = {}; state.existing = []; state.removeKinds = {}; state.creds = null; state.dirty = false;
-    $('leaderEmail').readOnly = false;
-    $('updateBanner').classList.add('hidden');
-    $('membersList').innerHTML = '';
-    renumberMembers();
-    clearAllErrors();
-    $('progressBox').classList.add('hidden');
-    renderDropzones();
-    setBusy(false);
-  }
-
-  function switchMode(mode) {
-    if (state.busy || !cfg || !cfg.open) return;
-    if (state.done) {
-      state.done = false;
-      $('successBox').classList.add('hidden');
-      $('modeTabs').classList.remove('hidden');
-    }
-    state.mode = mode;
-    document.querySelectorAll('.mode-tab').forEach(function (t) {
-      var on = t.dataset.mode === mode;
-      t.classList.toggle('is-active', on);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    resetForm();
-    $('lookupForm').classList.toggle('hidden', mode !== 'update');
-    form.classList.toggle('hidden', mode === 'update');
-    $('lookupError').classList.add('hidden');
-    if (mode === 'update') setTimeout(function () { $('luRef').focus(); }, 50);
-  }
-
-  function lookup(e) {
-    e.preventDefault();
-    var lf = $('lookupForm');
-    var body = { referenceId: lf.referenceId.value.trim().toUpperCase(), email: lf.email.value.trim().toLowerCase() };
-    var err = $('lookupError');
-    err.classList.add('hidden');
-    if (!body.referenceId || !body.email) { err.textContent = 'Please enter your reference ID and email.'; err.classList.remove('hidden'); return; }
-    var btn = $('lookupBtn');
-    btn.disabled = true; btn.textContent = 'Loading…';
-    api('lookup', 'POST', body)
-      .then(function (r) {
-        var s = r.submission;
-        resetForm();
-        state.mode = 'update';
-        state.creds = body;
-        state.existing = s.files || [];
-        ['leaderName', 'leaderEmail', 'leaderPhone', 'city', 'projectTitle', 'githubUrl'].forEach(function (k) { form.elements[k].value = s[k] || ''; });
-        form.elements.state.value = s.state || '';
-        var ps = form.querySelector('input[name=problemStatement][value="' + s.problemStatement + '"]');
-        if (ps) ps.checked = true;
-        (s.members || []).forEach(function (m) { addMember(m); });
-        $('leaderEmail').readOnly = true;
-        var banner = $('updateBanner');
-        banner.textContent = '';
-        banner.appendChild(el('b', {}, 'Editing submission ' + s.referenceId));
-        banner.appendChild(document.createTextNode(' · submitted ' + fmtDate(s.submittedAt) +
-          (s.updateCount ? ' · updated ' + s.updateCount + ' time(s)' : '') + '. Change anything, add new files to replace the current ones, then save.'));
-        banner.classList.remove('hidden');
-        lf.classList.add('hidden');
-        form.classList.remove('hidden');
-        renderDropzones();
-        setBusy(false);
-        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      })
-      .catch(function (e2) { err.textContent = e2.message; err.classList.remove('hidden'); })
-      .finally(function () { btn.disabled = false; btn.textContent = 'Load my submission'; });
   }
 
   /* ------------------------------- config ------------------------------ */
@@ -554,12 +455,7 @@
       var closed = $('closedBox');
       closed.textContent = text + '. If you believe this is a mistake, please contact contact@svctechai.com.';
       closed.classList.remove('hidden');
-      $('modeTabs').classList.add('hidden');
       form.classList.add('hidden');
-    }
-    if (!cfg.allowUpdates) {
-      var upd = document.querySelector('.mode-tab[data-mode="update"]');
-      if (upd) upd.classList.add('hidden');
     }
   }
 
@@ -602,18 +498,11 @@
       });
     });
     $('addMember').addEventListener('click', function () { addMember(null, true); });
-    document.querySelectorAll('.mode-tab').forEach(function (t) {
-      t.addEventListener('click', function () { switchMode(t.dataset.mode); });
-    });
-    document.querySelectorAll('[data-open-update]').forEach(function (a) {
-      a.addEventListener('click', function () { switchMode('update'); });
-    });
-    $('lookupForm').addEventListener('submit', lookup);
     $('copyRef').addEventListener('click', function () {
       var ref = $('successRef').textContent;
       (navigator.clipboard ? navigator.clipboard.writeText(ref) : Promise.reject()).then(function () {
         $('copyRef').textContent = 'Copied ✓';
-      }).catch(function () { $('copyRef').textContent = 'Select and copy the ID above'; });
+      }).catch(function () { $('copyRef').textContent = 'Select and copy the number above'; });
     });
     window.addEventListener('beforeunload', function (e) {
       if ((state.dirty || state.busy) && !state.done) { e.preventDefault(); e.returnValue = ''; }
@@ -626,14 +515,12 @@
         renderLimits();
         renderDropzones();
         renumberMembers();
-        if (location.hash === '#update' && cfg.open && cfg.allowUpdates) switchMode('update');
       })
       .catch(function (err) {
         $('portalStatus').textContent = 'Could not load the submission portal.';
         var closed = $('closedBox');
         closed.textContent = (err.status === 503 ? 'The submission portal is not available yet. ' : err.message + ' ') + 'Please refresh the page in a minute.';
         closed.classList.remove('hidden');
-        $('modeTabs').classList.add('hidden');
         form.classList.add('hidden');
       });
   }

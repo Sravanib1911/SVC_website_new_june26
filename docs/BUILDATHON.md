@@ -23,8 +23,8 @@ Browser ──finalize──▶ /api/buildathon ──▶ Apps Script: move file
 - Files are sent in 2.5 MB pieces, so a 10 MB document works despite Vercel's 4.5 MB request limit, and a dropped connection resumes instead of starting again.
 - The script's URL and secret token exist only in Vercel environment variables, never in the page. The script rejects any call without the token.
 - The website checks every field and every file's type, size and count. The script checks each file's real content. For example, a `.exe` renamed to `.png` is rejected and never saved.
-- **One submission per email.** The person who submits (the team leader) is identified by their email, ignoring case. Submitting twice with the same email shows a message pointing to **Update existing submission**.
-- **Updates.** A team needs its reference ID **and** the leader's email to change its submission, so one team can't see or edit another's. The email itself can't be changed. Members can be added or removed, and the Participants tab is rewritten to match. New files replace old ones of the same type. Old files are not deleted: they move to a `Previous versions` folder inside the team folder. Status and Notes that you set in the Sheet are kept.
+- **One submission per email.** The person who submits (the team leader) is identified by their email, ignoring case. Submitting twice with the same email shows: "already submitted, email contact@svctechai.com to change something".
+- **No online updates.** Teams can't change a submission on the website. If they email contact@svctechai.com with their confirmation number (`BA26-…`, shown after submitting), edit the row in the Sheet or swap the file in their Drive folder yourself. Allowing changes with only an email would let anyone who knows a team's email overwrite its project. The update code is still in the API and Apps Script: adding `'update'` to `MODES` in `api/buildathon.js` and restoring the page's update tab turns it back on.
 - Text that looks like a spreadsheet formula, for example a value starting with `=`, is stored as plain text.
 
 ### File rules
@@ -66,13 +66,13 @@ If you change the script later, go to **Deploy → Manage deployments → ✏️
 ## Running the event, all in the Sheet
 
 - **Submissions tab:** one row per team. It holds every field (team members are listed as "name — email — phone", one per line), a link to the team's Drive folder and a link to each file. The **Status** column has a dropdown (Submitted, Under Review, Shortlisted, Rejected), and **Notes** is for your team. Use Data → Create a filter to filter by problem statement or status, and File → Download to export to Excel or CSV.
-  Don't rename columns, reorder them, or edit the hidden `_data` column. The update feature relies on them.
-- **Participants tab:** one row per person: Reference ID, Role (Team Leader / Member), Name, Email, Phone, City, State, Project Title, Problem Statement, Submitted At. Use it for certificates (mail merge) and your leads list. It is rewritten for a team when that team updates its submission, so don't add your own columns here.
+  Don't rename columns, reorder them, or edit the hidden `_data` column.
+- **Participants tab:** one row per person: Reference ID, Role (Team Leader / Member), Name, Email, Phone, City, State, Project Title, Problem Statement, Submitted At. Use it for certificates (mail merge) and your leads list. If a team emails a change to its members, edit their rows here too.
 - **Upgrading from the earlier form:** running `setup` again renames the old Submissions tab to **Submissions (old)** (nothing is deleted) and creates fresh tabs.
 - **Settings tab:**
   - **Accept submissions:** untick it to close the portal immediately.
   - **Deadline:** a date and time in the Sheet's time zone (File → Settings). Leave it empty for no deadline.
-  - **Allow updates:** whether teams can edit their submission.
+  - **Allow updates:** not used while online updates are switched off.
 
   The website reads these settings on every page load.
 - **Drive:** `SVC Buildathon 2026 Submissions / <Reference ID> — <Project title> (<Leader name>)/`. The `_Incoming uploads (in progress)` folder only holds uploads that were never finished. You can clear it after the event.
@@ -82,7 +82,7 @@ If you change the script later, go to **Deploy → Manage deployments → ✏️
 1. Open `/buildathon.html`. The status pill should say **Submissions are open**.
 2. Submit a test with one team member, a small PDF and a screenshot. You should get a `BA26-…` reference, a new row in Submissions, two rows in Participants, and a folder in Drive.
 3. Submit again with the same email. You should get the "already submitted" message.
-4. Click **Update a submission** and enter the reference ID and email. Change the title and replace the PDF. The row should update, with Update Count = 1, and the old PDF should be in `Previous versions`.
+4. (Skipped: online updates are switched off.)
 5. Untick **Accept submissions** in the Settings tab and reload the page. It should say closed. Tick it again.
 6. Delete the test rows (Submissions and Participants) and the test Drive folder.
 

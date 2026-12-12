@@ -5,7 +5,7 @@
  * Apps Script in google-apps-script/buildathon.gs. No logins: teams just submit.
  *
  *   GET  ?action=config    portal status, deadline, problem statements, file rules
- *   POST ?action=lookup    { referenceId, email } → the team's submission (for updates)
+ *   POST ?action=lookup    { referenceId, email } → the team's submission (only when updates are enabled)
  *   POST ?action=start     { mode, form, files[{kind,name,size}], referenceId?, email? }
  *                          → { uploadId, chunkSize, files[{index,kind,name,size}] }
  *   POST ?action=chunk     { uploadId, index, offset, data(base64) } → { received, done }
@@ -21,7 +21,10 @@ import {
 
 export const config = { maxDuration: 60 };
 
-const MODES = ['new', 'update'];
+// Teams submit once per email. Updates are switched off: changes go through contact@svctechai.com.
+// (The update code below and in the Apps Script is kept so it can be turned back on by adding 'update'.)
+const MODES = ['new'];
+const UPDATES_ENABLED = MODES.includes('update');
 const KINDS = Object.keys(FILE_RULES);
 
 function creds(body) {
@@ -50,6 +53,7 @@ async function getConfig() {
 }
 
 async function lookup(body) {
+  if (!UPDATES_ENABLED) throw new HttpError(403, 'Submissions cannot be changed online. Please email contact@svctechai.com.');
   const c = creds(body);
   if (!c.referenceId || !c.email) throw new ValidationError('Please enter your reference ID and email.');
   const r = await callScript('lookup', c);

@@ -36,19 +36,10 @@
 .mode-tab.is-active { background:#fff; color:#0B3291; box-shadow:0 1px 2px rgba(11,50,145,.1), 0 4px 12px -4px rgba(11,50,145,.2); }
 @media (max-width:640px){ .mode-tabs{ display:grid; grid-template-columns:1fr 1fr; width:100%; } .mode-tab{ padding:9px 8px; font-size:13.5px; } }
 
-/* Stepper */
-.stepper { display:flex; gap:6px; margin-bottom:28px; counter-reset:s; }
-.stepper li { flex:1; display:flex; flex-direction:column; gap:6px; font-size:12px; color:rgba(10,20,48,.45); }
-.stepper li::before { content:''; height:4px; border-radius:4px; background:#E4E9F2; transition: background-color .3s ease; }
-.stepper li span { display:none; }
-.stepper li em { font-style:normal; font-weight:600; }
-.stepper li.is-done::before { background:#43E3C2; }
-.stepper li.is-current::before { background:linear-gradient(90deg,#1D4EA2,#43E3C2); }
-.stepper li.is-current em { color:#0B3291; }
-.stepper li.is-done em { color:rgba(10,20,48,.7); }
-@media (max-width: 480px) { .stepper li em { font-size:10.5px; } }
-
-.step { border:0; padding:0; margin:0; min-width:0; }
+#subForm fieldset { border:0; padding:0; min-width:0; }
+.member-card { position:relative; border:1px solid rgba(10,20,48,.1); border-radius:14px; padding:16px; background:#FBFCFE; }
+.member-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.member-head b { font-size:13.5px; color:#0A1430; }
 .step-title { font-family:Sora, system-ui, sans-serif; font-weight:600; font-size:19px; color:#0A1430; margin-bottom:18px; padding:0; }
 
 /* Problem statements */

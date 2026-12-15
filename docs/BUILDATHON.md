@@ -9,6 +9,7 @@ Teams submit their project at **`/buildathon.html`** on one simple page. Nobody 
 | Submission page | `buildathon.html`, `assets/buildathon.js`, `assets/buildathon.css` |
 | Website API (Vercel) | `api/buildathon.js`, plus helpers in `api/_lib/buildathon/`, which are not deployed as separate functions |
 | Sheet + Drive backend | `google-apps-script/buildathon.gs` |
+| Certificates (Slides → PDF → email) | `google-apps-script/certificates.gs` |
 
 ## How it works
 
@@ -85,6 +86,28 @@ If you change the script later, go to **Deploy → Manage deployments → ✏️
 4. (Skipped: online updates are switched off.)
 5. Untick **Accept submissions** in the Settings tab and reload the page. It should say closed. Tick it again.
 6. Delete the test rows (Submissions and Participants) and the test Drive folder.
+
+## Certificates (after the event)
+
+[`google-apps-script/certificates.gs`](../google-apps-script/certificates.gs) creates a PDF certificate for every person in the **Participants** tab, with their name printed on it, and emails it to them one at a time from the account that owns the Sheet.
+
+**One-time setup**
+
+1. **Certificate template.** A ready-made template, [`SVC-Hackathon-2026-certificate-template.pptx`](../google-apps-script/SVC-Hackathon-2026-certificate-template.pptx), has the design as its background and a `{{Name}}` box between the ribbon and the gold line (Georgia Bold, 36 pt, navy `#08347C`). Upload it to Google Drive, open it, and choose **File → Save as Google Slides**; use the link of that Google Slides copy. For a new design, put the image in as the slide background (Slide → Change background) and add a text box containing `{{Name}}`. You can also use `{{Project}}`, `{{Role}}`, `{{City}}`, `{{State}}` and `{{Date}}`. Long names are made smaller automatically so they stay on one line in their box (minimum 16 pt).
+2. **Add the script.** Open the Apps Script project of the Sheet. Under **Files ＋ → Script**, name the file `certificates`, paste the whole of `certificates.gs`, and Save. Nothing needs deploying.
+3. **Reload the Sheet.** A **🎓 Certificates** menu appears. Click **1. Set up certificates** and allow access when Google asks: Slides, Drive and sending email as you.
+4. **Settings tab.** Paste the Slides link next to **Certificate template**, then check the email subject and message.
+
+**Sending**
+
+- **2. Send a test certificate to me** sends one certificate, using the first participant's name, to the "Send test certificates to" address only. Check the name's position and the email text.
+- **3. Send certificates to everyone not sent yet** shows how many people will get one and asks you to confirm before sending.
+  - Each certificate sent is logged in the **Certificates Sent** tab with a link to the PDF. A copy of each PDF is also kept in the `Certificates` folder in Drive.
+  - Anyone already marked **Sent** is skipped, so it is safe to run again. People added later, or whose email failed, are picked up on the next run.
+  - Each email address gets one certificate, even if the person is listed in two teams. Rows without a name or email are skipped.
+  - Google stops a script after 6 minutes, so a run pauses after about 4½ minutes (roughly 60–100 certificates) and asks you to click again.
+  - Google Workspace accounts can send about 1,500 emails a day. The confirm box warns you if the rest of the list goes over today's limit.
+  - If 3 certificates in a row fail, the run stops, since the cause is probably the template or Gmail rather than one person.
 
 ## Troubleshooting
 

@@ -1,1 +1,6 @@
 docs/
+# Not part of the website: Google Apps Script sources, notes and local dev tools
+google-apps-script/
+CLAUDE-2.md
+serve.mjs
+screenshot.mjs

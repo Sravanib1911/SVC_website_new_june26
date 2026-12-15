@@ -1,5 +1,5 @@
 /**
- * SVC Buildathon 2026 — certificates.
+ * SVC Tech Hackathon 2026 — certificates.
  *
  * Makes a PDF certificate for every person in the Participants tab (team leaders
  * and members), with their name printed on it, and emails it to them one by one.
@@ -22,9 +22,9 @@ var CERT_LOG_HEADERS = ['Sent At', 'Name', 'Email', 'Role', 'Reference ID', 'Pro
 var CERT_SETTINGS = [
   ['Certificate template', '',
     'Link to the Google Slides certificate. Write {{Name}} where the name goes. Also possible: {{Project}}, {{Role}}, {{City}}, {{State}}, {{Date}}.'],
-  ['Certificate email subject', 'Your SVC Buildathon 2026 certificate', 'You can use {{Name}} here too.'],
+  ['Certificate email subject', 'Your SVC Tech Hackathon 2026 certificate', 'You can use {{Name}} here too.'],
   ['Certificate email message',
-    'Hi {{Name}},\n\nThank you for taking part in SVC Buildathon 2026 with your project "{{Project}}". ' +
+    'Hi {{Name}},\n\nThank you for taking part in SVC Tech Hackathon 2026 with your project "{{Project}}". ' +
     'Your certificate of participation is attached.\n\nKeep building!\n\nTeam SVC Tech AI Solutions\nhttps://www.svctechai.com',
     'The email text. {{Name}}, {{Project}} and the others work here too.'],
   ['Send test certificates to', '', 'Your own email. "Send a test certificate" only ever goes here.'],
@@ -32,6 +32,9 @@ var CERT_SETTINGS = [
 ];
 var CERT_TIME_LIMIT_MS = 4.5 * 60 * 1000; // Google stops a script after 6 minutes; stop safely before that
 var CERT_SENDER_NAME = 'SVC Tech AI Solutions';
+var CERT_PDF_NAME = 'SVC Tech Hackathon 2026 Certificate';
+var CERT_MIN_FONT = 16;          // long names shrink to fit their box, but never below this size (pt)
+var CERT_CHAR_WIDTH = 0.62;      // average letter width of a bold serif, as a share of the font size
 
 /* ================================ menu ================================= */
 
@@ -263,15 +266,42 @@ function certMake(p, cfg) {
   try {
     var deck = SlidesApp.openById(copy.getId());
     var vals = certValues(p, cfg);
+    var nameBoxes = certNameBoxes(deck);
     Object.keys(vals).forEach(function (k) {
       deck.replaceAllText('{{' + k + '}}', vals[k]);
       deck.replaceAllText('{{ ' + k + ' }}', vals[k]);
     });
+    certFitNames(nameBoxes, p.name);
     deck.saveAndClose();
-    return copy.getAs(MimeType.PDF).setName('SVC Buildathon 2026 Certificate - ' + p.name.replace(/[\\/:*?"<>|]/g, '') + '.pdf');
+    return copy.getAs(MimeType.PDF).setName(CERT_PDF_NAME + ' - ' + p.name.replace(/[\\/:*?"<>|]/g, '') + '.pdf');
   } finally {
     copy.setTrashed(true);
   }
+}
+
+/** Text boxes that hold {{Name}}, with their width and font size, read before the name is filled in. */
+function certNameBoxes(deck) {
+  var boxes = [];
+  deck.getSlides().forEach(function (slide) {
+    slide.getShapes().forEach(function (shape) {
+      var text;
+      try { text = shape.getText(); } catch (e) { return; }
+      if (!/\{\{\s*Name\s*\}\}/.test(text.asString())) return;
+      var size = text.getTextStyle().getFontSize();
+      if (size) boxes.push({ shape: shape, width: shape.getWidth(), size: size });
+    });
+  });
+  return boxes;
+}
+
+/** Make a long name smaller so it stays on one line inside its box (Slides doesn't do this by itself here). */
+function certFitNames(boxes, name) {
+  boxes.forEach(function (b) {
+    var needed = String(name).length * CERT_CHAR_WIDTH * b.size;
+    if (needed <= b.width) return;
+    var size = Math.max(CERT_MIN_FONT, Math.floor(b.size * b.width / needed));
+    b.shape.getText().getTextStyle().setFontSize(size);
+  });
 }
 
 function certEmail(to, p, pdf, cfg, isTest) {

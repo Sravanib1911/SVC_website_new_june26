@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mobile App Developer Internship — SVC Tech AI Solutions Private Limited</title>
+  <meta name="description" content="Apply for SVC's 45-day mobile app developer internship. Unpaid, with mentoring, a real app project, an appreciation certificate and an experience letter. Free to apply; ₹999 program fee if selected." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { display: ['Sora','Montserrat','system-ui','sans-serif'], sans: ['Inter','system-ui','sans-serif'] },
+        colors: { ink:'#0A1430', navy:'#0B3291', royal:'#1D4EA2', ocean:'#4196A2', mint:'#43E3C2', sky:'#71D6FC', mist:'#D4C2F2', cloud:'#F5F7FB' },
+        boxShadow: {
+          'soft':'0 1px 2px rgba(11,50,145,.06), 0 8px 24px rgba(11,50,145,.08)',
+          'lift':'0 4px 12px rgba(11,50,145,.08), 0 24px 48px -12px rgba(29,78,162,.18)',
+        },
+        letterSpacing: { tightest: '-0.035em' }
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/buildathon.css">
+  <style>.resume-zone:focus-within { border-color:#1D4EA2; box-shadow:0 0 0 4px rgba(67,227,194,.25); }</style>
+  <script src="assets/site.js" defer></script>
+  <script src="assets/internships.js" defer></script>
+
+</head>
+
+<body class="min-h-screen">
+
+  <!-- NAV -->
+  <header class="fixed top-0 inset-x-0 z-50 nav-blur bg-white/70 border-b border-black/5">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <img src="band_assets/logo-icon.png" alt="SVC Tech AI Solutions" class="h-8 w-auto object-contain"/>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-[15px] text-ink tracking-tight">SVC Tech AI</div>
+          <div class="text-[10px] uppercase tracking-[0.18em] text-ink/55">Solutions Pvt. Ltd.</div>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-8 text-[14px] font-medium text-ink/75">
+        <a href="apps.html"      class="hover:text-ink transition-colors">Apps</a>
+        <a href="services.html"  class="hover:text-ink transition-colors">Services</a>
+        <a href="education.html" class="hover:text-ink transition-colors">Education</a>
+        <a href="about.html"     class="hover:text-ink transition-colors">About</a>
+        <a href="hackathon.html" class="hover:text-ink transition-colors">Hackathon</a>
+        <a href="internships.html" class="nav-active">Internships</a>
+        <a href="contact.html"   class="hover:text-ink transition-colors">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="mailto:contact@svctechai.com" class="hidden sm:inline-flex lg:hidden xl:inline-flex btn btn-outline text-sm px-4 py-2 rounded-lg">Email us</a>
+        <a href="#apply" data-apply class="btn btn-primary text-sm px-4 py-2 rounded-lg">
+          Apply
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-black/10 text-ink/80 hover:bg-black/5 transition-colors">
+          <svg id="navIconOpen" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg id="navIconClose" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav panel -->
+    <nav id="mobileNav" class="lg:hidden hidden border-t border-black/5 bg-white/95 nav-blur">
+      <div class="max-w-7xl mx-auto px-5 py-3 flex flex-col text-[15px] font-medium text-ink/80">
+        <a href="apps.html"      class="py-3 border-b border-black/5 hover:text-ink transition-colors">Apps</a>
+        <a href="services.html"  class="py-3 border-b border-black/5 hover:text-ink transition-colors">Services</a>
+        <a href="education.html" class="py-3 border-b border-black/5 hover:text-ink transition-colors">Education</a>
+        <a href="about.html"     class="py-3 border-b border-black/5 hover:text-ink transition-colors">About</a>
+        <a href="hackathon.html" class="py-3 border-b border-black/5 hover:text-ink transition-colors">Hackathon</a>
+        <a href="internships.html" class="py-3 border-b border-black/5 text-navy">Internships</a>
+        <a href="contact.html"   class="py-3 border-b border-black/5 hover:text-ink transition-colors">Contact</a>
+        <a href="#apply" data-apply class="btn btn-primary justify-center mt-4 mb-1 px-5 py-3 rounded-xl">Apply now</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="relative pt-32 pb-12 lg:pt-40 lg:pb-16 page-hero overflow-hidden">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="absolute inset-0 light-grid pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="chip"><span class="w-1.5 h-1.5 rounded-full bg-mint pulse-dot"></span> <span id="statusText">Applications open</span></span>
+        <h1 class="mt-5 font-display font-bold text-[38px] sm:text-[52px] lg:text-[60px] leading-[1.06] tracking-tightest text-ink">
+          Mobile App Developer <span class="text-gradient">Internship</span>
+        </h1>
+        <p class="mt-5 max-w-2xl text-[17px] leading-[1.7] text-ink/65">
+          Spend 45 days learning with a mentor and working on a real mobile app with the SVC team.
+          Open to students and recent graduates.
+        </p>
+
+        <dl class="mt-7 flex flex-wrap gap-x-9 gap-y-4">
+          <div><dt class="text-xs text-ink/55">Duration</dt><dd class="mt-0.5 font-display font-bold text-ink text-xl">45 days</dd></div>
+          <div><dt class="text-xs text-ink/55">Stipend</dt><dd class="mt-0.5 font-display font-bold text-ink text-xl">Unpaid</dd></div>
+          <div><dt class="text-xs text-ink/55">To apply</dt><dd class="mt-0.5 font-display font-bold text-ink text-xl">Free</dd></div>
+          <div><dt class="text-xs text-ink/55">Program fee, if selected</dt><dd class="mt-0.5 font-display font-bold text-ink text-xl">₹999</dd></div>
+        </dl>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#apply" data-apply class="btn btn-primary px-5 py-3 rounded-xl">Apply now</a>
+          <a href="mailto:contact@svctechai.com?subject=Mobile%20App%20Internship" class="btn btn-outline px-5 py-3 rounded-xl">Ask a question</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE POSTING -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-7 space-y-11">
+        <div>
+          <h2 class="font-display font-bold text-[26px] sm:text-[30px] tracking-tightest text-ink">What you'll do</h2>
+          <ul class="mt-5 space-y-3 text-[15.5px] leading-[1.65] text-ink/75">
+            <li class="ps-area">Build screens and features for a real mobile app.</li>
+            <li class="ps-area">Learn from a mentor who guides you and reviews your work.</li>
+            <li class="ps-area">Test your work and fix bugs with the team.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="font-display font-bold text-[26px] sm:text-[30px] tracking-tightest text-ink">Who can apply</h2>
+          <ul class="mt-5 space-y-3 text-[15.5px] leading-[1.65] text-ink/75">
+            <li class="ps-area">Students in any year, and recent graduates.</li>
+            <li class="ps-area">You know the basics of programming in any language. App development experience helps, but you don't need it.</li>
+            <li class="ps-area">You have a laptop and an internet connection.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="font-display font-bold text-[26px] sm:text-[30px] tracking-tightest text-ink">What you'll get</h2>
+          <dl class="mt-5 divide-y divide-black/5 border-y border-black/5">
+            <div class="py-4 grid sm:grid-cols-[200px_1fr] gap-1 sm:gap-6"><dt class="font-semibold text-ink">Offer letter</dt><dd class="text-[15px] text-ink/65 leading-[1.6]">Before you start, confirming you're selected for the 45-day internship.</dd></div>
+            <div class="py-4 grid sm:grid-cols-[200px_1fr] gap-1 sm:gap-6"><dt class="font-semibold text-ink">Training and mentoring</dt><dd class="text-[15px] text-ink/65 leading-[1.6]">Guidance and feedback on your work during the internship.</dd></div>
+            <div class="py-4 grid sm:grid-cols-[200px_1fr] gap-1 sm:gap-6"><dt class="font-semibold text-ink">Real app project</dt><dd class="text-[15px] text-ink/65 leading-[1.6]">Hands-on work you can talk about in interviews.</dd></div>
+            <div class="py-4 grid sm:grid-cols-[200px_1fr] gap-1 sm:gap-6"><dt class="font-semibold text-ink">Appreciation certificate</dt><dd class="text-[15px] text-ink/65 leading-[1.6]">When you complete the 45 days.</dd></div>
+            <div class="py-4 grid sm:grid-cols-[200px_1fr] gap-1 sm:gap-6"><dt class="font-semibold text-ink">Experience letter</dt><dd class="text-[15px] text-ink/65 leading-[1.6]">When you complete the 45 days, stating your role and dates as an intern.</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-5">
+        <div class="lg:sticky lg:top-24 space-y-5">
+          <div class="rounded-2xl bg-cloud border border-black/5 p-6 sm:p-7">
+            <h2 class="font-display font-bold text-[21px] text-ink">How it works</h2>
+            <ol class="mt-5 space-y-4 list-decimal pl-5 marker:font-semibold marker:text-royal text-[15px] leading-[1.6] text-ink/70">
+              <li class="pl-1.5"><b class="text-ink">Apply for free.</b> Fill in the form and upload your resume.</li>
+              <li class="pl-1.5"><b class="text-ink">We review it.</b> If you're shortlisted, we contact you by email or phone.</li>
+              <li class="pl-1.5"><b class="text-ink">Get your offer letter.</b> It gives your start date and schedule.</li>
+              <li class="pl-1.5"><b class="text-ink">Pay the ₹999 program fee.</b> This confirms your seat.</li>
+              <li class="pl-1.5"><b class="text-ink">Start your 45 days.</b></li>
+            </ol>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-royal/25 p-6 sm:p-7 shadow-soft">
+            <h2 class="font-display font-bold text-[21px] text-ink">Before you apply</h2>
+            <ul class="mt-4 space-y-3 text-[15px] leading-[1.6] text-ink/70">
+              <li class="ps-area"><span>This internship is <b class="text-ink">unpaid</b>. There is no salary or stipend.</span></li>
+              <li class="ps-area"><span>The <b class="text-ink">₹999</b> fee is only for selected students. It covers training, mentoring, project work and your certificate and letters.</span></li>
+              <li class="ps-area"><span>It is <b class="text-ink">not a job offer</b>, and a job afterwards is not guaranteed.</span></li>
+              <li class="ps-area"><span><b class="text-ink">Don't pay anyone before you have an offer letter</b> from contact@svctechai.com. If someone asks you to, tell us.</span></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- APPLICATION FORM -->
+  <section id="apply" class="py-16 lg:py-20 bg-cloud scroll-mt-16">
+    <div class="max-w-3xl mx-auto px-5 lg:px-8">
+      <form id="internForm" class="rounded-2xl bg-white border border-black/5 shadow-lift p-6 sm:p-9 space-y-5" novalidate>
+        <div class="pb-2">
+          <h2 class="font-display font-bold text-[24px] sm:text-[28px] tracking-tightest text-ink">Apply for the internship</h2>
+          <p class="mt-1.5 text-[14px] text-ink/60">Applying is free. Fields marked <span class="req">*</span> are required.</p>
+        </div>
+
+        <!-- Honeypot (spam trap — leave empty) -->
+        <div class="hidden" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"/></label></div>
+
+        <div data-field="name">
+          <label class="f-label" for="name">Full name<span class="req">*</span></label>
+          <input id="name" name="name" type="text" maxlength="120" autocomplete="name" class="f-input"/>
+          <p class="f-hint">This name goes on your certificate and letters.</p>
+          <p class="field-error hidden"></p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div data-field="email">
+            <label class="f-label" for="email">Email<span class="req">*</span></label>
+            <input id="email" name="email" type="email" maxlength="160" autocomplete="email" inputmode="email" class="f-input"/>
+            <p class="field-error hidden"></p>
+          </div>
+          <div data-field="phone">
+            <label class="f-label" for="phone">Phone number<span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" class="f-input"/>
+            <p class="field-error hidden"></p>
+          </div>
+          <div data-field="city">
+            <label class="f-label" for="city">City<span class="req">*</span></label>
+            <input id="city" name="city" type="text" maxlength="80" autocomplete="address-level2" class="f-input"/>
+            <p class="field-error hidden"></p>
+          </div>
+          <div data-field="college">
+            <label class="f-label" for="college">College<span class="req">*</span></label>
+            <input id="college" name="college" type="text" maxlength="160" autocomplete="organization" class="f-input"/>
+            <p class="field-error hidden"></p>
+          </div>
+          <div data-field="course">
+            <label class="f-label" for="course">Course<span class="req">*</span></label>
+            <input id="course" name="course" type="text" maxlength="120" placeholder="e.g. B.Tech CSE" class="f-input"/>
+            <p class="field-error hidden"></p>
+          </div>
+          <div data-field="gradYear">
+            <label class="f-label" for="gradYear">Graduation year<span class="req">*</span></label>
+            <input id="gradYear" name="gradYear" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 2027" class="f-input"/>
+            <p class="field-error hidden"></p>
+          </div>
+          <div data-field="skills">
+            <label class="f-label" for="skills">App development experience<span class="req">*</span></label>
+            <select id="skills" name="skills" class="f-input">
+              <option value="">Choose one</option>
+              <option>Just starting out</option>
+              <option>Flutter</option>
+              <option>React Native</option>
+              <option>Android (Kotlin / Java)</option>
+              <option>iOS (Swift)</option>
+              <option>Other</option>
+            </select>
+            <p class="field-error hidden"></p>
+          </div>
+          <div data-field="portfolio">
+            <label class="f-label" for="portfolio">GitHub or portfolio link <span class="opt-hint">(optional)</span></label>
+            <input id="portfolio" name="portfolio" type="url" maxlength="300" inputmode="url" class="f-input"/>
+            <p class="field-error hidden"></p>
+          </div>
+        </div>
+
+        <div data-field="resume">
+          <span class="f-label mb-1.5">Resume<span class="req">*</span></span>
+          <label id="resumeZone" class="dropzone resume-zone block relative" for="resume">
+            <input id="resume" type="file" accept=".pdf,.docx" aria-label="Resume" class="sr-only"/>
+            <span class="dz-head items-center">
+              <span class="min-w-0">
+                <span id="resumeName" class="dz-title block truncate">Upload your resume</span>
+                <span id="resumeMeta" class="dz-meta block">PDF or Word (DOCX), up to 3 MB</span>
+              </span>
+              <span id="resumeCta" class="dz-cta">Browse</span>
+            </span>
+          </label>
+          <p class="field-error hidden"></p>
+        </div>
+
+        <div data-field="agree">
+          <label class="consent">
+            <input type="checkbox" name="agree" value="yes"/>
+            <span class="text-[14px] text-ink/80 leading-[1.6]">I understand this is a 45-day unpaid internship with a ₹999 program fee if I'm selected. SVC may use my details and resume to review my application and contact me.<span class="req">*</span></span>
+          </label>
+          <p class="field-error hidden"></p>
+        </div>
+
+        <div id="internError" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-800 p-4 text-[14px]" role="alert"></div>
+
+        <button id="internSubmit" type="submit" class="btn btn-primary px-6 py-3 rounded-xl disabled:opacity-60 disabled:cursor-wait">Submit application</button>
+      </form>
+
+      <div id="internThanks" class="hidden rounded-2xl bg-white border border-black/5 shadow-lift p-6 sm:p-9 outline-none" role="status" tabindex="-1">
+        <h2 class="font-display font-bold text-[26px] tracking-tightest text-ink">Application received</h2>
+        <p class="mt-3 text-[15px] leading-[1.7] text-ink/70">Your application ID is <b id="applicationId" class="text-ink"></b>. Take a screenshot or write it down.</p>
+        <p class="mt-3 text-[15px] leading-[1.7] text-ink/70">We'll review your resume and contact you by email or phone if you're shortlisted. You don't need to pay anything now.</p>
+      </div>
+
+      <div id="internClosed" class="hidden rounded-2xl bg-white border border-black/5 shadow-lift p-6 sm:p-9">
+        <h2 class="font-display font-bold text-[26px] tracking-tightest text-ink">Applications are closed</h2>
+        <p class="mt-3 text-[15px] leading-[1.7] text-ink/70">We're not taking new applications right now. For questions, email <a class="font-semibold text-royal hover:text-ink" href="mailto:contact@svctechai.com">contact@svctechai.com</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink text-white/70">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5">
+          <div class="flex items-center gap-3">
+            <img src="band_assets/logo-icon.png" alt="SVC" class="h-10 w-auto object-contain bg-white rounded-lg p-1.5"/>
+            <div class="leading-tight">
+              <div class="font-display font-bold text-white">SVC Tech AI Solutions</div>
+              <div class="text-[11px] uppercase tracking-[0.18em] text-white/45">Private Limited</div>
+            </div>
+          </div>
+          <p class="mt-5 max-w-md text-[15px] leading-[1.7]">Strategic Vision Coder — building intelligent, scalable and future-ready AI systems that help businesses innovate, automate and grow with confidence.</p>
+        </div>
+        <div class="lg:col-span-2">
+          <div class="text-white font-display font-semibold text-sm uppercase tracking-wider">Explore</div>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="apps.html"      class="hover:text-white transition-colors">Apps</a></li>
+            <li><a href="services.html"  class="hover:text-white transition-colors">Services</a></li>
+            <li><a href="education.html" class="hover:text-white transition-colors">Education</a></li>
+            <li><a href="about.html"     class="hover:text-white transition-colors">About</a></li>
+            <li><a href="hackathon.html" class="hover:text-white transition-colors">Hackathon</a></li>
+            <li><a href="internships.html" class="hover:text-white transition-colors">Internships</a></li>
+            <li><a href="contact.html"   class="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-2">
+          <div class="text-white font-display font-semibold text-sm uppercase tracking-wider">Contact</div>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="mailto:contact@svctechai.com" class="hover:text-white transition-colors">contact@svctechai.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
+        <div>© 2026 SVC Tech AI Solutions Private Limited. All rights reserved.</div>
+        <div class="flex items-center gap-5">
+          <a href="#" class="hover:text-white transition-colors">Privacy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms</a>
+          <a href="#" class="hover:text-white transition-colors">Security</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

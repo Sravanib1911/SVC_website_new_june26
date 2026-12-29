@@ -1,0 +1,26 @@
+# Internship applications
+
+Page: `internships.html` (45-day mobile app developer internship, unpaid, ₹999 program fee only after selection).
+
+Form → `api/internships.js` → `google-apps-script/internships.gs` → **Internship Applications** tab, with
+resumes in the private Drive folder **SVC Internship Resumes**. It uses the same Sheet, web app URL and
+token as the Buildathon, so Vercel needs no new settings.
+
+## One-time setup
+
+Do this before the page goes live.
+
+1. Sheet → **Extensions → Apps Script** → **Files ＋ → Script** → name it `internships`.
+   Keep it below the main Code file in the list.
+2. Delete the sample code, paste all of `google-apps-script/internships.gs`, and **Save**.
+3. **Deploy → Manage deployments → ✏️ → Version: New version → Deploy**.
+
+The tab, the Drive folder and the setting are created automatically on first use.
+
+## Day to day
+
+- **Status** and **Fee Paid** are drop-downs. The website never changes them after the application arrives.
+- To stop applications, untick **Accept internship applications** in the Settings tab.
+- One application per email. Resumes: PDF or DOCX, up to 3 MB.
+- No payment is collected on the website. Send the offer letter first, then ask for the fee.
+- No email is sent to applicants. The page shows them an application ID.

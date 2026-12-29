@@ -14,6 +14,7 @@ Marketing and academy website for **SVC Tech AI Solutions Private Limited** — 
 | Contact | [`contact.html`](contact.html) | Enquiry form and direct contact details |
 | Hackathon | [`hackathon.html`](hackathon.html) | AIML Hackathon registration form (separate from the contact form) |
 | Buildathon | [`buildathon.html`](buildathon.html) | SVC Buildathon 2026 project submission portal (multi-step form + file uploads) |
+| Internships | [`internships.html`](internships.html) | Mobile app developer internship posting + application form with resume upload |
 
 ## Tech stack
 
@@ -105,6 +106,10 @@ Teams submit a simple one-page form at `/buildathon.html`: leader name, email, p
 
 Setup, how it works and the test checklist: **[docs/BUILDATHON.md](docs/BUILDATHON.md)**.
 
+## Internship applications
+
+Applications from `/internships.html` go to the **Internship Applications** tab of the Buildathon Sheet, with resumes in a private Drive folder. Setup: **[docs/INTERNSHIPS.md](docs/INTERNSHIPS.md)**.
+
 ## Project structure
 
 ```
@@ -120,12 +125,14 @@ Setup, how it works and the test checklist: **[docs/BUILDATHON.md](docs/BUILDATH
 │   ├── contact.js       # Vercel serverless → Google Sheets
 │   ├── hackathon.js     # Vercel serverless → Google Sheets ("Hackathon" tab)
 │   ├── buildathon.js    # buildathon API → Apps Script (Sheet + Drive)
+│   ├── internships.js   # internship applications → same Apps Script
 │   └── _lib/buildathon/ # shared server code (not deployed as separate functions)
 ├── docs/
 │   └── BUILDATHON.md    # portal setup, security and testing
 ├── google-apps-script/
 │   ├── contact-form.gs  # paste into the contact form's Google Sheet
 │   ├── hackathon-form.gs # paste into the hackathon registrations Google Sheet
+│   ├── internships.gs   # add to the same Apps Script project as buildathon.gs
 │   └── buildathon.gs    # paste into the Buildathon submissions Google Sheet
 ├── band_assets/         # logo and brand assets
 ├── serve.mjs            # local static dev server

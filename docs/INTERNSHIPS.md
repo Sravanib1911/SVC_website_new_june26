@@ -1,6 +1,6 @@
 # Internship applications
 
-Page: `internships.html` (45-day mobile app developer internship, unpaid, ₹999 program fee only after selection).
+Page: `internships.html` (45-day mobile app training program with a practice app project, unpaid, ₹999 program fee only after selection).
 
 Form → `api/internships.js` → `google-apps-script/internships.gs` → **Internship Applications** tab, with
 resumes in the private Drive folder **SVC Internship Resumes**. It uses the same Sheet, web app URL and

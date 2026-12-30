@@ -23,4 +23,6 @@ The tab, the Drive folder and the setting are created automatically on first use
 - To stop applications, untick **Accept internship applications** in the Settings tab.
 - One application per email. Resumes: PDF or DOCX, up to 3 MB.
 - No payment is collected on the website. Send the offer letter first, then ask for the fee.
+- Refunds: full refund if the student cancels before the start date, or if SVC cancels or does not deliver the
+  program. None if the student drops out after starting. Put the same rule in the offer letter.
 - No email is sent to applicants. The page shows them an application ID.

@@ -125,6 +125,9 @@
           : out.error || 'Something went wrong. Please try again.');
       }
       $('applicationId').textContent = out.applicationId;
+      $('emailNote').textContent = out.emailSent
+        ? 'We\'ve sent a confirmation to ' + v.email + '. Check your spam folder if you don\'t see it.'
+        : 'Take a screenshot or write it down.';
       form.classList.add('hidden');
       $('internThanks').classList.remove('hidden');
       $('internThanks').focus({ preventScroll: true });

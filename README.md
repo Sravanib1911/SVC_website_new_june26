@@ -85,7 +85,7 @@ Redeploy the site after saving the variable.
 2. **Extensions → Apps Script**, delete the default code, paste [`hackathon-form.gs`](google-apps-script/hackathon-form.gs), **Save**.
 3. **Deploy → New deployment → Web app** · Execute as: **Me** · Who has access: **Anyone** → **Deploy**, authorise, and copy the **Web app URL** (ends in `/exec`).
 4. In Vercel → **Settings → Environment Variables**, add `HACKATHON_SCRIPT_URL` = that URL, then **redeploy** the site.
-5. Submit a test registration on `/hackathon.html` and check the new row in the sheet.
+5. Submit a test registration on `/hackathon` and check the new row in the sheet.
 
 If `HACKATHON_SCRIPT_URL` is not set, registrations fall back to `GOOGLE_SCRIPT_URL` (the contact form's sheet, **Hackathon** tab, handled by `contact-form.gs`).
 
@@ -102,13 +102,13 @@ The script URL stays server-side only; it is not exposed in the website code.
 
 ## Buildathon 2026 submission portal
 
-Teams submit a simple one-page form at `/buildathon.html`: leader name, email, phone, city and state, every team member's name, email and phone (all get certificates), problem statement, project title, a **public GitHub repository link**, the project documentation (PDF/DOCX) and screenshots. No logins. Each submission becomes a row in a **Google Sheet** (plus one row per person in the **Participants** tab), and its files go into a per-team folder in **Google Drive**, through the Apps Script in [`google-apps-script/buildathon.gs`](google-apps-script/buildathon.gs).
+Teams submit a simple one-page form at `/buildathon`: leader name, email, phone, city and state, every team member's name, email and phone (all get certificates), problem statement, project title, a **public GitHub repository link**, the project documentation (PDF/DOCX) and screenshots. No logins. Each submission becomes a row in a **Google Sheet** (plus one row per person in the **Participants** tab), and its files go into a per-team folder in **Google Drive**, through the Apps Script in [`google-apps-script/buildathon.gs`](google-apps-script/buildathon.gs).
 
 Setup, how it works and the test checklist: **[docs/BUILDATHON.md](docs/BUILDATHON.md)**.
 
 ## Internship applications
 
-Applications from `/internships.html` go to the **Internship Applications** tab of the Buildathon Sheet, with resumes in a private Drive folder. Setup: **[docs/INTERNSHIPS.md](docs/INTERNSHIPS.md)**.
+Applications from `/internships` go to the **Internship Applications** tab of the Buildathon Sheet, with resumes in a private Drive folder. Setup: **[docs/INTERNSHIPS.md](docs/INTERNSHIPS.md)**.
 
 ## Project structure
 

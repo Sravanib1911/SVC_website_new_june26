@@ -1,6 +1,6 @@
 # SVC Buildathon 2026 — Project Submission Portal
 
-Teams submit their project at **`/buildathon.html`** on one simple page. Nobody logs in. Each submission becomes a row in a **Google Sheet**, and every person on the team (leader and members) gets a row in the **Participants** tab for certificates and follow-up. Files go into a folder for that team in **Google Drive**, in the account that sets up the script.
+Teams submit their project at **`/buildathon`** on one simple page. Nobody logs in. Each submission becomes a row in a **Google Sheet**, and every person on the team (leader and members) gets a row in the **Participants** tab for certificates and follow-up. Files go into a folder for that team in **Google Drive**, in the account that sets up the script.
 
 **The form asks for:** leader name, email and phone; city and state; each team member's name, email and phone (up to 5 members, all required, all get certificates); problem statement; project title; a **public GitHub repository link**; the project documentation (PDF/DOCX); and at least one screenshot. The website asks GitHub whether the repository exists and is public; if GitHub doesn't answer (rate limit or outage), the submission is let through.
 
@@ -80,7 +80,7 @@ If you change the script later, go to **Deploy → Manage deployments → ✏️
 
 ## Testing checklist (after setup)
 
-1. Open `/buildathon.html`. The status pill should say **Submissions are open**.
+1. Open `/buildathon`. The status pill should say **Submissions are open**.
 2. Submit a test with one team member, a small PDF and a screenshot. You should get a `BA26-…` reference, a new row in Submissions, two rows in Participants, and a folder in Drive.
 3. Submit again with the same email. You should get the "already submitted" message.
 4. (Skipped: online updates are switched off.)

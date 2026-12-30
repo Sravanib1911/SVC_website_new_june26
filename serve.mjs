@@ -29,6 +29,7 @@ http.createServer((req, res) => {
     const reqUrl = decodeURIComponent(req.url.split('?')[0]);
     let filePath = path.join(ROOT, reqUrl);
     if (reqUrl === '/' || reqUrl === '') filePath = path.join(ROOT, 'index.html');
+    else if (!path.extname(reqUrl) && fs.existsSync(filePath + '.html')) filePath += '.html'; // /about → about.html, like Vercel's cleanUrls
 
     if (!filePath.startsWith(ROOT)) {
       res.writeHead(403); return res.end('Forbidden');

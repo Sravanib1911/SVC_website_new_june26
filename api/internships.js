@@ -2,7 +2,7 @@
  * SVC internships — application API (Vercel serverless function).
  *
  *   GET   → { open }
- *   POST  { form, resume: { name, data(base64) }, website(honeypot) } → { success, applicationId }
+ *   POST  { form, resume: { name, data(base64) }, website(honeypot) } → { success, applicationId, emailSent }
  *
  * Saves to the "Internship Applications" tab and a private Drive folder through
  * google-apps-script/internships.gs, using the same Apps Script web app as the Buildathon.
@@ -85,7 +85,7 @@ async function apply(body) {
     row,
     resume: { safeName: `${who}__${sanitizeFilename(file.name)}`, ext: file.ext, mime: file.mime, data: file.data },
   });
-  return { success: true, applicationId: r.applicationId };
+  return { success: true, applicationId: r.applicationId, emailSent: r.emailSent === true };
 }
 
 export default async function handler(req, res) {

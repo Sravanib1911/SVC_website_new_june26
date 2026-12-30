@@ -25,4 +25,6 @@ The tab, the Drive folder and the setting are created automatically on first use
 - No payment is collected on the website. Send the offer letter first, then ask for the fee.
 - Refunds: full refund if the student cancels before the start date, or if SVC cancels or does not deliver the
   program. None if the student drops out after starting. Put the same rule in the offer letter.
-- No email is sent to applicants. The page shows them an application ID.
+- Each applicant gets a thank-you email with their application ID. To change its text, edit `internThankYou` in
+  `internships.gs` and deploy a new version. It counts toward the same daily Google email limit as the certificates;
+  when the limit is reached, applications are still saved but the email is skipped.

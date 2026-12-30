@@ -8,6 +8,9 @@
  * There is nothing else to run: the tab, the Drive folder "SVC Internship Resumes" and the
  * "Accept internship applications" tick box in Settings are created by the first visit or application.
  * It uses the same web app URL and token, so Vercel needs no change.
+ *
+ * Each applicant gets a "thank you" email. Emails share this Google account's daily limit with the
+ * certificates; if the limit is reached the application is still saved, only the email is skipped.
  */
 
 var INTERN_SHEET = 'Internship Applications';
@@ -108,7 +111,7 @@ function internApplyAction(req) {
     throw fail(400, 'Your resume must be a PDF or Word (DOCX) file.', { fields: { resume: 'Choose a PDF or Word (DOCX) file.' } });
   }
 
-  return internLocked(function () {
+  var id = internLocked(function () {
     var sh = internSheet();
     if (internApplied(sh, email)) throw fail(409, 'You have already applied with ' + email + '.', { duplicate: true });
     var now = new Date();
@@ -125,6 +128,46 @@ function internApplyAction(req) {
       file.setTrashed(true); // never keep a resume that has no row in the Sheet
       throw e;
     }
-    return { applicationId: id };
+    return id;
   });
+  return { applicationId: id, emailSent: internThankYou(email, row.name, id) };
+}
+
+/** Confirmation email. Never fails the application: it is already saved by now. */
+function internThankYou(email, name, id) {
+  try {
+    if (MailApp.getRemainingDailyQuota() < 1) return false;
+    MailApp.sendEmail({
+      to: email,
+      subject: 'Thank you for applying – SVC Mobile App Developer Internship',
+      name: 'SVC Tech AI Solutions',
+      replyTo: 'contact@svctechai.com',
+      body: [
+        'Hi' + internGreeting(name) + ',',
+        '',
+        'Thank you for applying for the SVC Mobile App Developer Internship. We have received your resume.',
+        '',
+        'Your application ID: ' + id,
+        '',
+        'We will review your application and contact you by email or phone if you are shortlisted.',
+        '',
+        'You do not need to pay anything now. Please do not pay anyone before you receive an offer letter from contact@svctechai.com.',
+        '',
+        'If you did not apply, or have a question, reply to this email.',
+        '',
+        'Team SVC Tech AI Solutions',
+        'https://www.svctechai.com'
+      ].join('\n')
+    });
+    return true;
+  } catch (e) {
+    console.error('Internship confirmation email failed: ' + (e && e.message ? e.message : e));
+    return false;
+  }
+}
+
+/** Use the name only if it looks like one, so nobody can use this email to send links or messages to others. */
+function internGreeting(name) {
+  var s = String(name || '').trim();
+  return s.length <= 60 && /^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u.test(s) && !/\.\S{2,}/.test(s) ? ' ' + s : '';
 }
